@@ -15,6 +15,7 @@
 </style>
 <clipPath id="f"><rect width="1200" height="348" rx="14"/></clipPath><g clip-path="url(#f)">
 <rect width="1200" height="348" fill="#FFFFFF"/>
+
 <rect width="8" height="348" fill="#2563EB"/>
 <text x="72" y="78" fill="#2563EB" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">OPEN SOURCE MAINTAINER</text>
 <text x="70" y="163.64" fill="#0F172A" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="-1.8">Noor Haddad</text>

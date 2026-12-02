@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { BLOCK_TYPES, ICONS, newBlock, uid, type Block, type BlockType } from '../core';
+import { useEffect, useRef, useState } from 'react';
+import { BLOCK_TYPES, ICONS, ROLES, isEmbeddedImage, isHex, newBlock, uid, type Block, type BlockType, type Palette, type Role } from '../core';
+import { blobToDataUri, kb, urlToDataUri } from './images';
 import type { PanelProps } from './App';
 
 // ---------------------------------------------------------------- field schema
@@ -7,6 +8,8 @@ import type { PanelProps } from './App';
 type Field =
   | { k: string; label: string; kind: 'text' | 'area' | 'url' | 'bool' | 'tags'; hint?: string; rows?: number }
   | { k: string; label: string; kind: 'select'; options: (string | number)[]; hint?: string }
+  | { k: string; label: string; kind: 'image'; max: number; hint?: string }
+  | { k: string; label: string; kind: 'color'; hint?: string }
   | { k: string; label: string; kind: 'items'; fields: Field[]; make: () => Record<string, unknown>; nameKey: string; hint?: string };
 
 const TITLE: Field = { k: 'title', label: 'Section heading', kind: 'text', hint: 'Leave empty for no heading' };
@@ -20,6 +23,8 @@ const FIELDS: Record<BlockType, Field[]> = {
     { k: 'subtitle', label: 'Subtitle', kind: 'text' },
     { k: 'tags', label: 'Tags', kind: 'tags', hint: 'Comma separated, up to 5' },
     { k: 'url', label: 'Link when clicked', kind: 'url' },
+    { k: 'image', label: 'Image', kind: 'image', max: 1400, hint: 'A photo, logo or illustration. Without one, the template draws its own decoration.' },
+    { k: 'imagePlacement', label: 'Image placement', kind: 'select', options: ['side', 'background'] },
   ],
   buttons: [
     {
@@ -41,6 +46,7 @@ const FIELDS: Record<BlockType, Field[]> = {
       fields: [
         { k: 'value', label: 'Value', kind: 'text' },
         { k: 'label', label: 'Label', kind: 'text' },
+        { k: 'color', label: 'Colour', kind: 'color' },
       ],
     },
   ],
@@ -58,6 +64,8 @@ const FIELDS: Record<BlockType, Field[]> = {
         { k: 'tags', label: 'Tags', kind: 'tags', hint: 'Comma separated, up to 3' },
         { k: 'cta', label: 'Link label', kind: 'text' },
         { k: 'url', label: 'URL', kind: 'url' },
+        { k: 'image', label: 'Cover image', kind: 'image', max: 900, hint: 'Shown at the top of the card, in place of the icon.' },
+        { k: 'color', label: 'Accent colour', kind: 'color' },
       ],
     },
   ],
@@ -69,6 +77,7 @@ const FIELDS: Record<BlockType, Field[]> = {
       fields: [
         { k: 'title', label: 'Title', kind: 'text' },
         { k: 'body', label: 'Body', kind: 'area', rows: 2 },
+        { k: 'color', label: 'Colour', kind: 'color' },
       ],
     },
   ],
@@ -82,6 +91,13 @@ const FIELDS: Record<BlockType, Field[]> = {
         { k: 'items', label: 'Technologies', kind: 'tags', hint: 'Comma separated. Known names get their brand colour.' },
       ],
     },
+  ],
+  image: [
+    TITLE,
+    { k: 'url', label: 'Image URL', kind: 'url', hint: 'Any public https image or GIF. It is linked, not copied, so it must stay online.' },
+    { k: 'alt', label: 'Description (alt text)', kind: 'text' },
+    { k: 'width', label: 'Width (%)', kind: 'select', options: [100, 75, 50, 25] },
+    { k: 'link', label: 'Link when clicked', kind: 'url' },
   ],
   cta: [
     { k: 'eyebrow', label: 'Eyebrow', kind: 'text' },
@@ -102,6 +118,7 @@ const TYPE_LABEL: Record<BlockType, string> = {
   cards: 'Cards',
   list: 'Numbered list',
   toolbox: 'Toolbox',
+  image: 'Image',
   cta: 'Call to action',
   footer: 'Footer',
 };
@@ -114,6 +131,7 @@ const TYPE_HELP: Record<BlockType, string> = {
   cards: 'Services, projects, books, posts',
   list: 'Numbered tiles in two columns',
   toolbox: 'Technologies grouped in rows',
+  image: 'A picture or GIF from a URL',
   cta: 'Closing banner with a button',
   footer: 'Small centred line',
 };
@@ -122,7 +140,7 @@ type Rec = Record<string, unknown>;
 
 const summary = (b: Block): string => {
   const r = b as unknown as Rec;
-  return String(r.title ?? r.name ?? r.heading ?? (typeof r.markdown === 'string' ? r.markdown.slice(0, 40) : '') ?? '');
+  return String(r.title ?? r.name ?? r.heading ?? r.alt ?? (typeof r.markdown === 'string' ? r.markdown.slice(0, 40) : '') ?? '');
 };
 
 // ---------------------------------------------------------------- panel
@@ -178,6 +196,9 @@ export function BlocksPanel({ profile, setProfile }: PanelProps) {
               {isOpen && (
                 <div className="block-body">
                   <Fields fields={FIELDS[b.type]} value={b as unknown as Rec} onChange={(patch) => update(b.id, patch)} scope={b.id} />
+                  {b.type !== 'text' && b.type !== 'footer' && b.type !== 'image' && (
+                    <ColorOverrides palette={profile.palette} value={b.colors} onChange={(colors) => update(b.id, { colors })} />
+                  )}
                 </div>
               )}
             </li>
@@ -226,6 +247,17 @@ function Fields({ fields, value, onChange, scope }: { fields: Field[]; value: Re
         const id = `${scope}-${f.k}`;
         if (f.kind === 'items') {
           return <Items key={f.k} field={f} value={Array.isArray(v) ? (v as Rec[]) : []} onChange={(items) => onChange({ [f.k]: items })} scope={id} />;
+        }
+        if (f.kind === 'image') {
+          return <ImageField key={f.k} field={f} value={v as string | undefined} onChange={(image) => onChange({ [f.k]: image })} />;
+        }
+        if (f.kind === 'color') {
+          return (
+            <div key={f.k} className="field">
+              <span>{f.label}</span>
+              <ColorPick value={isHex(v) ? v : undefined} fallback="#888888" autoLabel="Automatic" onChange={(color) => onChange({ [f.k]: color })} label={f.label} />
+            </div>
+          );
         }
         if (f.kind === 'bool') {
           return (
@@ -331,5 +363,131 @@ function Items({ field, value, onChange, scope }: { field: Extract<Field, { kind
         + Add
       </button>
     </fieldset>
+  );
+}
+
+// ---------------------------------------------------------------- images and colours
+
+function ImageField({ field, value, onChange }: { field: Extract<Field, { kind: 'image' }>; value: string | undefined; onChange: (v: string | undefined) => void }) {
+  const [url, setUrl] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
+  const has = isEmbeddedImage(value);
+
+  const run = async (job: () => Promise<string>) => {
+    setBusy(true);
+    setError('');
+    try {
+      onChange(await job());
+      setUrl('');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not load that image.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="field image-field">
+      <span>{field.label}</span>
+      {has && (
+        <div className="thumb">
+          <img src={value} alt="" />
+          <div>
+            <small>Embedded · {kb(value!)} kB</small>
+            <button className="btn small ghost" onClick={() => onChange(undefined)}>
+              Remove
+            </button>
+          </div>
+        </div>
+      )}
+      {!has && value && <small className="warn">This link is not embedded yet. Press Use link to load it.</small>}
+      <div className="row">
+        <input
+          className="grow"
+          type="url"
+          placeholder="https://… image link"
+          value={url || (!has && value ? value : '')}
+          onChange={(e) => setUrl(e.target.value)}
+          aria-label={`${field.label} URL`}
+        />
+        <button className="btn small" disabled={busy || !(url || (!has && value))} onClick={() => run(() => urlToDataUri(url || value || '', field.max))}>
+          {busy ? 'Loading…' : 'Use link'}
+        </button>
+        <button className="btn small ghost" disabled={busy} onClick={() => fileRef.current?.click()}>
+          Upload
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) run(() => blobToDataUri(file, field.max));
+            e.target.value = '';
+          }}
+        />
+      </div>
+      {error && <p className="error">{error}</p>}
+      {field.hint && <small>{field.hint}</small>}
+    </div>
+  );
+}
+
+function ColorPick({ value, fallback, autoLabel, onChange, label }: { value: string | undefined; fallback: string; autoLabel: string; onChange: (v: string | undefined) => void; label: string }) {
+  return (
+    <div className="colorpick">
+      <label className="chip" style={{ background: value ?? fallback }} title="Pick a colour">
+        <input type="color" value={value ?? fallback} onChange={(e) => onChange(e.target.value.toUpperCase())} aria-label={label} />
+      </label>
+      <code>{value ?? autoLabel}</code>
+      {value && (
+        <button className="btn small ghost" onClick={() => onChange(undefined)}>
+          Reset
+        </button>
+      )}
+    </div>
+  );
+}
+
+const ROLE_LABEL: Record<Role, string> = {
+  background: 'Background',
+  surface: 'Surface',
+  border: 'Border',
+  text: 'Text',
+  muted: 'Muted text',
+  primary: 'Primary',
+  accent1: 'Accent 1',
+  accent2: 'Accent 2',
+};
+
+function ColorOverrides({ palette, value, onChange }: { palette: Palette; value: Partial<Palette> | undefined; onChange: (v: Partial<Palette> | undefined) => void }) {
+  const count = Object.keys(value ?? {}).length;
+  return (
+    <details className="overrides" open={count > 0}>
+      <summary>
+        Colours for this block {count > 0 && <span className="pill">{count} custom</span>}
+      </summary>
+      <p className="hint">Each colour follows your palette until you change it here.</p>
+      {ROLES.map((role) => (
+        <div key={role} className="override-row">
+          <span>{ROLE_LABEL[role]}</span>
+          <ColorPick
+            value={value?.[role]}
+            fallback={palette[role]}
+            autoLabel="Palette"
+            label={`${ROLE_LABEL[role]} for this block`}
+            onChange={(color) => {
+              const next = { ...(value ?? {}) };
+              if (color) next[role] = color;
+              else delete next[role];
+              onChange(Object.keys(next).length ? next : undefined);
+            }}
+          />
+        </div>
+      ))}
+    </details>
   );
 }

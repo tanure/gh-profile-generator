@@ -4,27 +4,73 @@
   "title": "GH Profile Generator profile",
   "description": "One document that describes a GitHub profile README: a template (visual style), a colour palette and an ordered list of blocks. Text is drawn inside fixed-size SVG images, so respect the maxLength limits.",
   "type": "object",
-  "required": ["version", "template", "palette", "blocks"],
+  "required": [
+    "version",
+    "template",
+    "palette",
+    "blocks"
+  ],
   "additionalProperties": false,
   "properties": {
-    "version": { "const": 1 },
+    "version": {
+      "const": 1
+    },
     "template": {
       "description": "Visual style. executive: bold, numbered sections. developer: terminal, monospace. creator: gradients. maintainer: clean outlines. minimal: serif, hairlines.",
-      "enum": ["executive", "developer", "creator", "maintainer", "minimal"]
+      "enum": [
+        "executive",
+        "developer",
+        "creator",
+        "maintainer",
+        "minimal"
+      ]
     },
     "palette": {
       "type": "object",
-      "required": ["background", "surface", "border", "text", "muted", "primary", "accent1", "accent2"],
+      "required": [
+        "background",
+        "surface",
+        "border",
+        "text",
+        "muted",
+        "primary",
+        "accent1",
+        "accent2"
+      ],
       "additionalProperties": false,
       "properties": {
-        "background": { "$ref": "#/$defs/hex", "description": "Fill behind banners and headers" },
-        "surface": { "$ref": "#/$defs/hex", "description": "Cards and panels" },
-        "border": { "$ref": "#/$defs/hex", "description": "Outlines and dividers" },
-        "text": { "$ref": "#/$defs/hex", "description": "Titles and main copy; needs strong contrast with background" },
-        "muted": { "$ref": "#/$defs/hex", "description": "Secondary copy and labels" },
-        "primary": { "$ref": "#/$defs/hex", "description": "Highlights, primary buttons, first accent" },
-        "accent1": { "$ref": "#/$defs/hex", "description": "Second accent" },
-        "accent2": { "$ref": "#/$defs/hex", "description": "Third accent" }
+        "background": {
+          "$ref": "#/$defs/hex",
+          "description": "Fill behind banners and headers"
+        },
+        "surface": {
+          "$ref": "#/$defs/hex",
+          "description": "Cards and panels"
+        },
+        "border": {
+          "$ref": "#/$defs/hex",
+          "description": "Outlines and dividers"
+        },
+        "text": {
+          "$ref": "#/$defs/hex",
+          "description": "Titles and main copy; needs strong contrast with background"
+        },
+        "muted": {
+          "$ref": "#/$defs/hex",
+          "description": "Secondary copy and labels"
+        },
+        "primary": {
+          "$ref": "#/$defs/hex",
+          "description": "Highlights, primary buttons, first accent"
+        },
+        "accent1": {
+          "$ref": "#/$defs/hex",
+          "description": "Second accent"
+        },
+        "accent2": {
+          "$ref": "#/$defs/hex",
+          "description": "Third accent"
+        }
       }
     },
     "blocks": {
@@ -33,195 +79,559 @@
       "maxItems": 40,
       "items": {
         "oneOf": [
-          { "$ref": "#/$defs/banner" },
-          { "$ref": "#/$defs/buttons" },
-          { "$ref": "#/$defs/text" },
-          { "$ref": "#/$defs/stats" },
-          { "$ref": "#/$defs/cards" },
-          { "$ref": "#/$defs/list" },
-          { "$ref": "#/$defs/toolbox" },
-          { "$ref": "#/$defs/cta" },
-          { "$ref": "#/$defs/footer" }
+          {
+            "$ref": "#/$defs/banner"
+          },
+          {
+            "$ref": "#/$defs/buttons"
+          },
+          {
+            "$ref": "#/$defs/text"
+          },
+          {
+            "$ref": "#/$defs/stats"
+          },
+          {
+            "$ref": "#/$defs/cards"
+          },
+          {
+            "$ref": "#/$defs/list"
+          },
+          {
+            "$ref": "#/$defs/toolbox"
+          },
+          {
+            "$ref": "#/$defs/imageBlock"
+          },
+          {
+            "$ref": "#/$defs/cta"
+          },
+          {
+            "$ref": "#/$defs/footer"
+          }
         ]
       }
     }
   },
   "$defs": {
-    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-    "url": { "type": "string", "pattern": "^(https?://|mailto:)", "maxLength": 300 },
-    "id": { "type": "string", "maxLength": 40, "description": "Optional; generated when missing" },
-    "title": { "type": "string", "maxLength": 60, "description": "Optional section heading drawn above the block" },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^(https?://|mailto:)",
+      "maxLength": 300
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Optional; generated when missing"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "Optional section heading drawn above the block"
+    },
     "banner": {
       "type": "object",
-      "required": ["type", "name"],
+      "required": [
+        "type",
+        "name"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "banner" },
-        "eyebrow": { "type": "string", "maxLength": 40 },
-        "name": { "type": "string", "maxLength": 40 },
-        "headline": { "type": "string", "maxLength": 110 },
-        "highlight": { "type": "string", "maxLength": 40, "description": "A word or phrase that appears inside headline, painted in the primary colour" },
-        "subtitle": { "type": "string", "maxLength": 110 },
-        "tags": { "type": "array", "maxItems": 6, "items": { "type": "string", "maxLength": 28 } },
-        "url": { "$ref": "#/$defs/url" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "banner"
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 110
+        },
+        "highlight": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "A word or phrase that appears inside headline, painted in the primary colour"
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 110
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 28
+          }
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "imagePlacement": {
+          "enum": [
+            "side",
+            "background"
+          ],
+          "description": "side: replaces the decoration. background: fills the banner behind the text."
+        }
       }
     },
     "buttons": {
       "type": "object",
-      "required": ["type", "items"],
+      "required": [
+        "type",
+        "items"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "buttons" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "buttons"
+        },
         "items": {
           "type": "array",
           "maxItems": 8,
           "items": {
             "type": "object",
-            "required": ["label", "url"],
+            "required": [
+              "label",
+              "url"
+            ],
             "additionalProperties": false,
             "properties": {
-              "label": { "type": "string", "maxLength": 28 },
-              "url": { "$ref": "#/$defs/url" },
-              "primary": { "type": "boolean", "description": "Filled button. Use on at most one." }
+              "label": {
+                "type": "string",
+                "maxLength": 28
+              },
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "primary": {
+                "type": "boolean",
+                "description": "Filled button. Use on at most one."
+              }
             }
           }
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
         }
       }
     },
     "text": {
       "type": "object",
-      "required": ["type", "markdown"],
+      "required": [
+        "type",
+        "markdown"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "text" },
-        "title": { "$ref": "#/$defs/title" },
-        "markdown": { "type": "string", "maxLength": 4000, "description": "Real markdown text, rendered by GitHub" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "text"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
+        "markdown": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Real markdown text, rendered by GitHub"
+        }
       }
     },
     "stats": {
       "type": "object",
-      "required": ["type", "items"],
+      "required": [
+        "type",
+        "items"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "stats" },
-        "title": { "$ref": "#/$defs/title" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "stats"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
         "items": {
           "type": "array",
           "maxItems": 6,
           "items": {
             "type": "object",
-            "required": ["value", "label"],
+            "required": [
+              "value",
+              "label"
+            ],
             "additionalProperties": false,
             "properties": {
-              "value": { "type": "string", "maxLength": 10, "description": "Short, e.g. 20+, 1.2k, 7×" },
-              "label": { "type": "string", "maxLength": 30 }
+              "value": {
+                "type": "string",
+                "maxLength": 10,
+                "description": "Short, e.g. 20+, 1.2k, 7\u00d7"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "color": {
+                "$ref": "#/$defs/hex"
+              }
             }
           }
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
         }
       }
     },
     "cards": {
       "type": "object",
-      "required": ["type", "columns", "items"],
+      "required": [
+        "type",
+        "columns",
+        "items"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "cards" },
-        "title": { "$ref": "#/$defs/title" },
-        "columns": { "enum": [2, 3] },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "cards"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
+        "columns": {
+          "enum": [
+            2,
+            3
+          ]
+        },
         "items": {
           "type": "array",
           "maxItems": 9,
           "items": {
             "type": "object",
-            "required": ["title"],
+            "required": [
+              "title"
+            ],
             "additionalProperties": false,
             "properties": {
-              "icon": { "enum": ["none", "spark", "cloud", "chart", "book", "code", "rocket", "video", "heart", "star", "users", "terminal", "pen"] },
-              "eyebrow": { "type": "string", "maxLength": 24 },
-              "title": { "type": "string", "maxLength": 60 },
-              "body": { "type": "string", "maxLength": 240 },
-              "tags": { "type": "array", "maxItems": 4, "items": { "type": "string", "maxLength": 16 } },
-              "cta": { "type": "string", "maxLength": 24 },
-              "url": { "$ref": "#/$defs/url" }
+              "icon": {
+                "enum": [
+                  "none",
+                  "spark",
+                  "cloud",
+                  "chart",
+                  "book",
+                  "code",
+                  "rocket",
+                  "video",
+                  "heart",
+                  "star",
+                  "users",
+                  "terminal",
+                  "pen"
+                ]
+              },
+              "eyebrow": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "tags": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "string",
+                  "maxLength": 16
+                }
+              },
+              "cta": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "image": {
+                "$ref": "#/$defs/image"
+              },
+              "color": {
+                "$ref": "#/$defs/hex"
+              }
             }
           }
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
         }
       }
     },
     "list": {
       "type": "object",
-      "required": ["type", "items"],
+      "required": [
+        "type",
+        "items"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "list" },
-        "title": { "$ref": "#/$defs/title" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "list"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
         "items": {
           "type": "array",
           "maxItems": 8,
           "items": {
             "type": "object",
-            "required": ["title"],
+            "required": [
+              "title"
+            ],
             "additionalProperties": false,
             "properties": {
-              "title": { "type": "string", "maxLength": 44 },
-              "body": { "type": "string", "maxLength": 160 }
+              "title": {
+                "type": "string",
+                "maxLength": 44
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "color": {
+                "$ref": "#/$defs/hex"
+              }
             }
           }
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
         }
       }
     },
     "toolbox": {
       "type": "object",
-      "required": ["type", "rows"],
+      "required": [
+        "type",
+        "rows"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "toolbox" },
-        "title": { "$ref": "#/$defs/title" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "toolbox"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
         "rows": {
           "type": "array",
           "maxItems": 6,
           "items": {
             "type": "object",
-            "required": ["label", "items"],
+            "required": [
+              "label",
+              "items"
+            ],
             "additionalProperties": false,
             "properties": {
-              "label": { "type": "string", "maxLength": 22 },
-              "items": { "type": "array", "maxItems": 12, "items": { "type": "string", "maxLength": 24 } }
+              "label": {
+                "type": "string",
+                "maxLength": 22
+              },
+              "items": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              }
             }
           }
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
         }
       }
     },
     "cta": {
       "type": "object",
-      "required": ["type", "heading"],
+      "required": [
+        "type",
+        "heading"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "cta" },
-        "eyebrow": { "type": "string", "maxLength": 40 },
-        "heading": { "type": "string", "maxLength": 90 },
-        "body": { "type": "string", "maxLength": 160 },
-        "button": { "type": "string", "maxLength": 32 },
-        "note": { "type": "string", "maxLength": 60 },
-        "url": { "$ref": "#/$defs/url" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "cta"
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "heading": {
+          "type": "string",
+          "maxLength": 90
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "button": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
+        }
       }
     },
     "footer": {
       "type": "object",
-      "required": ["type", "markdown"],
+      "required": [
+        "type",
+        "markdown"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "type": { "const": "footer" },
-        "markdown": { "type": "string", "maxLength": 400 }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "footer"
+        },
+        "markdown": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    },
+    "image": {
+      "type": "string",
+      "description": "A picture drawn inside the SVG. Either an embedded data URI (data:image/png|jpeg|webp|gif;base64,...) or a direct https link to such a file. The web editor and the CLI download links and embed them, because GitHub does not let an SVG load external files.",
+      "pattern": "^(data:image/(png|jpeg|webp|gif);base64,|https://)"
+    },
+    "colors": {
+      "type": "object",
+      "description": "Palette roles overridden for this block only.",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/hex"
+        },
+        "surface": {
+          "$ref": "#/$defs/hex"
+        },
+        "border": {
+          "$ref": "#/$defs/hex"
+        },
+        "text": {
+          "$ref": "#/$defs/hex"
+        },
+        "muted": {
+          "$ref": "#/$defs/hex"
+        },
+        "primary": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent1": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent2": {
+          "$ref": "#/$defs/hex"
+        }
+      }
+    },
+    "imageBlock": {
+      "type": "object",
+      "description": "A normal README image loaded from a URL (photo, GIF, badge, chart). Linked, not embedded.",
+      "required": [
+        "type",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "image"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "maxLength": 600
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "width": {
+          "enum": [
+            25,
+            50,
+            75,
+            100
+          ]
+        },
+        "link": {
+          "$ref": "#/$defs/url"
+        }
       }
     }
   }

@@ -23,6 +23,8 @@ export interface LinkItem {
 export interface StatItem {
   value: string;
   label: string;
+  /** Optional colour for this number; defaults to the palette accents in turn. */
+  color?: string;
 }
 
 export interface CardItem {
@@ -33,11 +35,16 @@ export interface CardItem {
   tags?: string[];
   cta?: string;
   url?: string;
+  /** Cover image: an embedded data:image URI, or an https URL (resolved by the CLI). */
+  image?: string;
+  /** Optional accent colour for this card. */
+  color?: string;
 }
 
 export interface ListItem {
   title: string;
   body?: string;
+  color?: string;
 }
 
 export interface ToolboxRow {
@@ -49,6 +56,8 @@ interface Base {
   id: string;
   /** Optional section heading rendered above the block. */
   title?: string;
+  /** Palette roles overridden for this block only. */
+  colors?: Partial<Palette>;
 }
 
 export interface BannerBlock extends Base {
@@ -61,6 +70,10 @@ export interface BannerBlock extends Base {
   subtitle?: string;
   tags?: string[];
   url?: string;
+  /** Photo, logo or illustration: an embedded data:image URI, or an https URL (resolved by the CLI). */
+  image?: string;
+  /** side: replaces the decoration. background: fills the banner behind the text. */
+  imagePlacement?: 'side' | 'background';
 }
 export interface ButtonsBlock extends Base {
   type: 'buttons';
@@ -100,6 +113,14 @@ export interface FooterBlock extends Base {
   type: 'footer';
   markdown: string;
 }
+/** A plain README image loaded from a URL (photo, GIF, badge, chart). */
+export interface ImageBlock extends Base {
+  type: 'image';
+  url: string;
+  alt?: string;
+  width?: 25 | 50 | 75 | 100;
+  link?: string;
+}
 
 export type Block =
   | BannerBlock
@@ -110,10 +131,11 @@ export type Block =
   | ListBlock
   | ToolboxBlock
   | CtaBlock
+  | ImageBlock
   | FooterBlock;
 
 export type BlockType = Block['type'];
-export const BLOCK_TYPES: BlockType[] = ['banner', 'buttons', 'text', 'stats', 'cards', 'list', 'toolbox', 'cta', 'footer'];
+export const BLOCK_TYPES: BlockType[] = ['banner', 'buttons', 'text', 'stats', 'cards', 'list', 'toolbox', 'image', 'cta', 'footer'];
 
 export interface Profile {
   version: 1;
@@ -126,7 +148,8 @@ export interface Profile {
 export type Row =
   | {
       kind: 'images';
-      items: { file: string; alt: string; href?: string; width?: string; height?: number }[];
+      /** `src` is set for external images; otherwise `file` names an entry in assets. */
+      items: { file: string; src?: string; alt: string; href?: string; width?: string; height?: number }[];
     }
   | { kind: 'markdown'; text: string; small?: boolean; center?: boolean }
   | { kind: 'spacer' };

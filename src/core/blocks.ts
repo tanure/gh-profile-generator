@@ -1,4 +1,4 @@
-import { mix, on, contrast } from './color';
+import { mix, on, contrast, isHex } from './color';
 import { MONO, type Style } from './style';
 import type {
   BannerBlock,
@@ -89,6 +89,18 @@ const fit = (s: string, max: number, avail: number, factor: number) =>
 
 const label = (s: string, c: Ctx) => (c.s.upper ? s.toUpperCase() : s);
 
+/** Only embedded raster images can be drawn: GitHub blocks external requests from inside an SVG. */
+export const isEmbeddedImage = (s: unknown): s is string => typeof s === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
+
+function picture(href: string, x: number, y: number, w: number, h: number, rx: number, id: string): string {
+  return (
+    `<clipPath id="${id}"><rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" rx="${r(rx)}"/></clipPath>` +
+    `<image href="${href}" x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`
+  );
+}
+
+const pick = (color: string | undefined, fallback: string) => (isHex(color) ? color : fallback);
+
 const accent = (c: Ctx, i: number) => [c.p.primary, c.p.accent1, c.p.accent2][((i % 3) + 3) % 3];
 
 /** Paint a highlighted phrase inside a line. Returns escaped markup. */
@@ -164,6 +176,15 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
   const out: string[] = [PULSE_CSS];
   let y: number;
   let H: number;
+  const img = isEmbeddedImage(b.image) ? b.image : undefined;
+  const side = img && b.imagePlacement !== 'background' ? img : undefined;
+  const cover = img && b.imagePlacement === 'background' ? img : undefined;
+  /** Full-bleed photo with a veil of `fill` on top so the text stays readable. */
+  const backdrop = (h: number, fill: string, centered = false) =>
+    cover
+      ? `<linearGradient id="veil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fill}" stop-opacity="${centered ? 0.8 : 0.94}"/><stop offset="0.55" stop-color="${fill}" stop-opacity="${centered ? 0.8 : 0.78}"/><stop offset="1" stop-color="${fill}" stop-opacity="${centered ? 0.8 : 0.3}"/></linearGradient>` +
+        `<image href="${cover}" width="${W}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect width="${W}" height="${h}" fill="url(#veil)"/>`
+      : '';
 
   if (s.banner === 'terminal') {
     const lines = wrap(b.headline ?? '', 62, 2);
@@ -199,6 +220,8 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
     out.push(
       `<clipPath id="f"><rect width="${W}" height="${H}" rx="${s.radius + 4}"/></clipPath><g clip-path="url(#f)">`,
       `<rect width="${W}" height="${H}" fill="${p.surface}"/>`,
+      backdrop(H, p.surface),
+      side ? (() => { const sz = Math.min(230, H - 46 - 84); const x = W - 56 - sz; const yy = 46 + (H - 46 - sz) / 2; return picture(side, x, yy, sz, sz, 10, 'pic') + `<rect x="${r(x)}" y="${r(yy)}" width="${sz}" height="${sz}" rx="10" fill="none" stroke="${p.primary}" stroke-width="2" stroke-dasharray="6 5"/>`; })() : '',
       `<rect width="${W}" height="46" fill="${mix(p.surface, p.text, 0.07)}"/>`,
       `<circle cx="30" cy="23" r="6.5" fill="${p.accent2}"/><circle cx="52" cy="23" r="6.5" fill="${p.accent1}"/><circle cx="74" cy="23" r="6.5" fill="${p.primary}"/>`,
       text(W / 2, 28, `${handle}@github: ~`, { size: 13, fill: p.muted, family: MONO, anchor: 'middle' }),
@@ -245,16 +268,18 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
     out.push(
       `<clipPath id="f"><rect width="${W}" height="${H}" rx="${s.radius + 4}"/></clipPath><g clip-path="url(#f)">`,
       `<rect width="${W}" height="${H}" fill="url(#diag)"/>`,
+      cover ? `<image href="${cover}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/><rect width="${W}" height="${H}" fill="url(#diag)" fill-opacity="0.7"/>` : '',
       `<circle cx="1060" cy="40" r="230" fill="#FFFFFF" fill-opacity="0.14"/>`,
       `<circle cx="1190" cy="${H}" r="190" fill="#FFFFFF" fill-opacity="0.12"/>`,
       `<circle cx="880" cy="${H + 50}" r="130" fill="#000000" fill-opacity="0.08"/>`,
       ...body,
+      side ? (() => { const sz = Math.min(250, H - 90); const cx = 1000; const cy = H / 2; return `<circle cx="${cx}" cy="${cy}" r="${sz / 2 + 8}" fill="${ink}" fill-opacity="0.9"/>` + picture(side, cx - sz / 2, cy - sz / 2, sz, sz, sz / 2, 'pic'); })() : '',
       `</g>`,
     );
   } else if (s.banner === 'split') {
     const lines = wrap(b.headline ?? '', 40, 3);
     const body: string[] = [];
-    const hasTags = tags.length > 0;
+    const hasTags = tags.length > 0 || !!side;
     const avail = hasTags ? 660 : 1050;
     y = 64;
     if (b.eyebrow) {
@@ -273,17 +298,23 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
       y += i ? 28 : 42;
       body.push(text(72, y, line, { size: 20, fill: p.muted, family: s.body }));
     });
-    const shown = tags.slice(0, 5);
+    if (side && tags.length) {
+      y += 36;
+      body.push(text(72, y, tags.join('  ·  '), { size: 15, fill: p.muted, family: s.body, weight: 600 }));
+    }
+    const shown = side ? [] : tags.slice(0, 5);
     shown.forEach((tag, i) => {
       const ty = 64 + i * 58;
       body.push(`<rect x="800" y="${ty}" width="328" height="46" rx="${Math.min(s.radius, 23)}" fill="${p.surface}" stroke="${p.border}" stroke-width="1.5"/>`);
       body.push(`<circle cx="826" cy="${ty + 23}" r="6" fill="${accent(c, i)}"/>`);
       body.push(text(846, ty + 29, tag.slice(0, 28), { size: 17, fill: p.text, family: s.body, weight: 600 }));
     });
-    H = Math.max(y + 60, 64 + shown.length * 58 + 52);
+    H = Math.max(y + 60, 64 + shown.length * 58 + 52, side ? 300 : 0);
+    if (side) body.push(picture(side, 800, 56, 328, H - 112, s.radius, 'pic') + `<rect x="800" y="56" width="328" height="${H - 112}" rx="${s.radius}" fill="none" stroke="${p.border}" stroke-width="1.5"/>`);
     out.push(
       `<clipPath id="f"><rect width="${W}" height="${H}" rx="${s.radius + 4}"/></clipPath><g clip-path="url(#f)">`,
       `<rect width="${W}" height="${H}" fill="${p.background}"/>`,
+      backdrop(H, p.background),
       `<rect width="8" height="${H}" fill="${p.primary}"/>`,
       ...body,
       `</g>`,
@@ -294,6 +325,10 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
     const body: string[] = [];
     const cx = W / 2;
     y = 62;
+    if (side) {
+      body.push(picture(side, cx - 64, 48, 128, 128, 64, 'pic') + `<circle cx="${cx}" cy="112" r="64" fill="none" stroke="${p.border}" stroke-width="1.5"/>`);
+      y = 194;
+    }
     if (b.eyebrow) {
       y += 14;
       body.push(text(cx, y, b.eyebrow.toUpperCase(), { size: 13, fill: p.muted, family: s.body, weight: 600, spacing: 5, anchor: 'middle' }));
@@ -318,7 +353,9 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
     }
     H = y + 58;
     out.push(
+      `<clipPath id="f"><rect width="${W}" height="${H}" rx="${s.radius + 4}"/></clipPath>`,
       `<rect width="${W}" height="${H}" rx="${s.radius + 4}" fill="${p.background}"/>`,
+      cover ? `<g clip-path="url(#f)">${backdrop(H, p.background, true)}</g>` : '',
       `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="${s.radius + 4}" fill="none" stroke="${p.border}" stroke-width="1.5"/>`,
       ...body,
     );
@@ -363,8 +400,13 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
       `</defs>`,
       `<g clip-path="url(#f)">`,
       `<rect width="${W}" height="${H}" fill="${p.background}"/>`,
+      backdrop(H, p.background),
       `<rect width="${W}" height="${H}" fill="url(#grid)"/><rect width="${W}" height="${H}" fill="url(#g2)"/><rect width="${W}" height="${H}" fill="url(#g3)"/><rect width="${W}" height="${H}" fill="url(#g1)"/>`,
-      network(985, H / 2 - 8, Math.min(1, (H - 90) / 300), c),
+      side
+        ? (() => { const sz = Math.min(270, H - 100); const x = 985 - sz / 2; const yy = H / 2 - 6 - sz / 2; return `<rect x="${r(x - 5)}" y="${r(yy - 5)}" width="${sz + 10}" height="${sz + 10}" rx="${s.radius + 13}" fill="url(#diag)"/>` + picture(side, x, yy, sz, sz, s.radius + 8, 'pic'); })()
+        : cover
+          ? ''
+          : network(985, H / 2 - 8, Math.min(1, (H - 90) / 300), c),
       ...body,
       `<rect y="${H - 6}" width="${W}" height="6" fill="url(#tri)"/>`,
       `</g>`,
@@ -485,11 +527,11 @@ function shell(w: number, h: number, col: string, c: Ctx): string {
 
 // ------------------------------------------------------------------ stats
 
-export function stat(item: { value: string; label: string }, i: number, c: Ctx): Svg {
+export function stat(item: { value: string; label: string; color?: string }, i: number, c: Ctx): Svg {
   const { p, s } = c;
   const w = 290;
   const h = 160;
-  const col = i % 4 === 3 ? p.text : accent(c, i);
+  const col = pick(item.color, i % 4 === 3 ? p.text : accent(c, i));
   const size = fit(item.value, 54, 236, s.headFactor + 0.04);
   const body =
     shell(w, h, col, c) +
@@ -544,22 +586,37 @@ export function cards(b: CardsBlock, c: Ctx): Svg[] {
   const pad = 28;
   const titleChars = Math.floor((w - pad * 2) / (23 * s.headFactor));
   const bodyChars = cols === 2 ? 70 : 45;
-  const hasTop = b.items.some((it) => (it.icon && it.icon !== 'none') || it.eyebrow);
+  const hasImg = b.items.some((it) => isEmbeddedImage(it.image));
+  const imgH = cols === 2 ? 220 : 170;
+  const hasEyebrow = b.items.some((it) => it.eyebrow);
+  const hasTop = !hasImg && b.items.some((it) => (it.icon && it.icon !== 'none') || it.eyebrow);
+  const top = hasImg ? imgH + (hasEyebrow ? 46 : 20) : hasTop ? 96 : 34;
   const hasTags = b.items.some((it) => it.tags?.length);
   const hasCta = b.items.some((it) => it.cta);
 
   const measure = (it: CardItem) => {
     const t = wrap(it.title, titleChars, 2);
     const body = wrap(it.body ?? '', bodyChars, 6);
-    return { t, body, h: (hasTop ? 96 : 34) + t.length * 30 + (body.length ? 10 + body.length * 24 : 0) };
+    return { t, body, h: top + t.length * 30 + (body.length ? 10 + body.length * 24 : 0) };
   };
   const m = b.items.map(measure);
   const footer = (hasTags ? 46 : 0) + (hasCta ? 38 : 0);
   const h = Math.max(...m.map((x) => x.h), 0) + footer + 34;
 
   return b.items.map((it, i) => {
-    const col = accent(c, i);
+    const col = pick(it.color, accent(c, i));
     const out: string[] = [shell(w, h, col, c)];
+    if (hasImg) {
+      const rx = s.radius;
+      out.push(`<clipPath id="ci"><path d="M0 ${imgH}V${rx}a${rx} ${rx} 0 0 1 ${rx}-${rx}H${w - rx}a${rx} ${rx} 0 0 1 ${rx} ${rx}V${imgH}z"/></clipPath><g clip-path="url(#ci)">`);
+      if (isEmbeddedImage(it.image)) {
+        out.push(`<image href="${it.image}" width="${w}" height="${imgH}" preserveAspectRatio="xMidYMid slice"/>`);
+      } else {
+        out.push(`<rect width="${w}" height="${imgH}" fill="${col}" fill-opacity="0.14"/>` + icon(it.icon && it.icon !== 'none' ? it.icon : 'spark', w / 2 - 24, imgH / 2 - 24, col));
+      }
+      out.push(`<rect y="${imgH - 4}" width="${w}" height="4" fill="${col}"/></g>`);
+      if (it.eyebrow) out.push(text(pad, imgH + 32, label(it.eyebrow, c), { size: 12, fill: col, family: s.body, weight: 700, spacing: s.upper ? 2 : 0.6 }));
+    }
     if (hasTop) {
       const hasIcon = it.icon && it.icon !== 'none';
       out.push(icon(it.icon, pad, 30, col));
@@ -571,7 +628,7 @@ export function cards(b: CardsBlock, c: Ctx): Svg[] {
         );
       }
     }
-    let y = hasTop ? 96 : 34;
+    let y = top;
     m[i].t.forEach((line) => {
       y += 30;
       out.push(text(pad, y - 4, line, { size: 23, fill: p.text, family: s.head, weight: s.headWeight, spacing: s.head === MONO ? -0.6 : -0.3 }));
@@ -596,7 +653,7 @@ export function list(b: ListBlock, c: Ctx): Svg[] {
   const m = b.items.map((it) => wrap(it.body ?? '', 56, 3));
   const h = Math.max(110, 78 + Math.max(...m.map((l) => l.length), 0) * 24 + 26);
   return b.items.map((it, i) => {
-    const col = accent(c, i);
+    const col = pick(it.color, accent(c, i));
     const out = [shell(w, h, col, c), text(28, 66, String(i + 1).padStart(2, '0'), { size: 34, fill: col, family: MONO, weight: 800 })];
     out.push(text(96, 58, wrap(it.title, Math.floor(460 / (22 * s.headFactor)), 1)[0] ?? '', { size: 22, fill: p.text, family: s.head, weight: s.headWeight, spacing: s.head === MONO ? -0.6 : -0.2 }));
     m[i].forEach((line, k) => out.push(text(96, 88 + k * 24, line, { size: 15.5, fill: p.muted, family: s.body })));

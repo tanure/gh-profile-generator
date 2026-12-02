@@ -403,6 +403,8 @@ export function newBlock(type: BlockType): Block {
       return { id, type, title: 'Current focus', items: [{ title: 'First thing', body: 'A sentence about it.' }, { title: 'Second thing', body: 'A sentence about it.' }] };
     case 'toolbox':
       return { id, type, title: 'Toolbox', rows: [{ label: 'Languages', items: ['TypeScript', 'Python'] }, { label: 'Platform', items: ['Docker', 'Kubernetes'] }] };
+    case 'image':
+      return { id, type, url: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png', alt: 'Describe the image', width: 25 };
     case 'cta':
       return { id, type, eyebrow: "Let's talk", heading: 'Want to work together?', body: 'Tell me what you are building.', button: 'Get in touch', url: 'https://example.com' };
     case 'footer':

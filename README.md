@@ -12,7 +12,8 @@ Everything runs in your browser. There is no backend, no account and no tracking
 
 - **Palette generator.** Press space to generate, lock the colours you like and keep going, in the spirit of [Coolors](https://coolors.co/generate). Palettes are role-based (background, surface, text, primary, two accents), come in dark or light, follow a colour harmony, and are checked for contrast. You can also paste a Coolors link.
 - **Five templates.** Each one is a visual style that draws the same blocks differently, always in your palette.
-- **Blocks.** Banner, buttons, text, numbers, cards, numbered list, toolbox, call to action and footer. Add, remove, reorder and edit them with a live preview in GitHub's dark and light themes.
+- **Blocks.** Banner, buttons, text, numbers, cards, numbered list, toolbox, image, call to action and footer. Add, remove, reorder and edit them with a live preview in GitHub's dark and light themes.
+- **Your own images and colours.** Put a photo or logo in the banner (beside the text or as its background) and a cover picture on any card, by link or upload. Repaint any block with its own colours, or a single card or number with its own accent.
 - **Export.** One ZIP with `README.md`, `assets/*.svg` and a `profile.json` you can re-import later.
 - **AI-ready.** The whole profile is one JSON document with a published schema, so an AI agent can write the content for you.
 
@@ -29,6 +30,8 @@ Everything runs in your browser. There is no backend, no account and no tracking
 ## Why SVG
 
 GitHub removes CSS and JavaScript from READMEs, which is why most profiles look like plain markdown. The generator draws each block as an SVG image and writes a README that lays the images out. Text blocks and the footer stay real, selectable text, and every image gets alt text built from its content.
+
+Pictures you add to a banner or a card are resized and embedded inside the SVG, because GitHub does not let an SVG load files from other sites. That is why some image links cannot be used directly: the site has to allow cross-origin loading, otherwise download the picture and upload it. The separate **Image** block is different: it is a normal README image that stays linked to its URL.
 
 Two things to keep in mind: images scale with the page, so text inside cards gets small on phones, and the images use system fonts, so they look slightly different on each operating system.
 

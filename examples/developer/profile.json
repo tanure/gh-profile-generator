@@ -24,7 +24,7 @@
         "postgres",
         "oss"
       ],
-      "id": "bmx5zao3x9qe"
+      "id": "bmx5zrd6q92"
     },
     {
       "type": "buttons",
@@ -47,12 +47,12 @@
           "url": "mailto:sam@example.com"
         }
       ],
-      "id": "bmx5zao3xaqa"
+      "id": "bmx5zrd6qa7k"
     },
     {
       "type": "text",
       "markdown": "I work on payment infrastructure: ledgers, queues and the unglamorous plumbing that has to be right. I write about what breaks in production and how we fixed it.",
-      "id": "bmx5zao3xbs2"
+      "id": "bmx5zrd6qb85"
     },
     {
       "type": "stats",
@@ -70,7 +70,7 @@
           "label": "blog posts"
         }
       ],
-      "id": "bmx5zao3xcpk"
+      "id": "bmx5zrd6qc6s"
     },
     {
       "type": "cards",
@@ -126,7 +126,7 @@
           "url": "https://example.com/blog"
         }
       ],
-      "id": "bmx5zao3xdx0"
+      "id": "bmx5zrd6qd2b"
     },
     {
       "type": "list",
@@ -141,7 +141,7 @@
           "body": "A simulator for testing ledger invariants under partitions."
         }
       ],
-      "id": "bmx5zao3xeeg"
+      "id": "bmx5zrd6qewt"
     },
     {
       "type": "toolbox",
@@ -175,7 +175,7 @@
           ]
         }
       ],
-      "id": "bmx5zao3xfow"
+      "id": "bmx5zrd6qf3v"
     },
     {
       "type": "cta",
@@ -184,7 +184,7 @@
       "body": "I enjoy talking about ledgers, queues and failure modes.",
       "button": "say hello",
       "url": "mailto:sam@example.com",
-      "id": "bmx5zao3xg8p"
+      "id": "bmx5zrd6qgj4"
     }
   ]
 }

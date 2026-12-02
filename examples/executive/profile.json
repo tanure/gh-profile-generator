@@ -25,7 +25,7 @@
         "Mentor"
       ],
       "url": "https://example.com",
-      "id": "bmx5zao3n0tv"
+      "id": "bmx5zrd6e0of"
     },
     {
       "type": "buttons",
@@ -48,12 +48,12 @@
           "url": "https://www.youtube.com/"
         }
       ],
-      "id": "bmx5zao3n1ri"
+      "id": "bmx5zrd6e1lb"
     },
     {
       "type": "text",
       "markdown": "I help companies modernize legacy systems, keep cloud costs under control and bring AI into the way their teams deliver software.\n\nBased in Lisbon, working with teams across Europe and the Americas.",
-      "id": "bmx5zao3n27x"
+      "id": "bmx5zrd6e2xs"
     },
     {
       "type": "stats",
@@ -75,7 +75,7 @@
           "label": "Engineers mentored"
         }
       ],
-      "id": "bmx5zao3n3yz"
+      "id": "bmx5zrd6e3lk"
     },
     {
       "type": "cards",
@@ -119,7 +119,7 @@
           "url": "https://example.com/advisory"
         }
       ],
-      "id": "bmx5zao3n4ho"
+      "id": "bmx5zrd6e49a"
     },
     {
       "type": "list",
@@ -142,7 +142,7 @@
           "body": "Designing with the invoice in mind from day one."
         }
       ],
-      "id": "bmx5zao3n5pz"
+      "id": "bmx5zrd6e537"
     },
     {
       "type": "toolbox",
@@ -175,7 +175,7 @@
           ]
         }
       ],
-      "id": "bmx5zao3n6yc"
+      "id": "bmx5zrd6e6rk"
     },
     {
       "type": "cta",
@@ -185,12 +185,12 @@
       "button": "Schedule a call",
       "note": "30-minute session · No commitment",
       "url": "https://example.com/call",
-      "id": "bmx5zao3n7if"
+      "id": "bmx5zrd6e7v6"
     },
     {
       "type": "footer",
       "markdown": "© 2026 Morgan Reyes · [example.com](https://example.com)",
-      "id": "bmx5zao3n88p"
+      "id": "bmx5zrd6e8pe"
     }
   ]
 }

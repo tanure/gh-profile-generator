@@ -70,13 +70,13 @@ export function Preview({ profile, result, notify }: { profile: Profile; result:
                 return (
                   <p key={i} className="imgs">
                     {row.items.map((it) => {
-                      const img = <img src={uris[it.file]} alt={it.alt} style={{ width: it.width, height: it.height }} />;
+                      const img = <img src={it.src ?? uris[it.file]} alt={it.alt} style={{ width: it.width, height: it.height }} />;
                       return it.href ? (
-                        <a key={it.file} href={it.href} target="_blank" rel="noreferrer" title={it.href}>
+                        <a key={it.file || it.src} href={it.href} target="_blank" rel="noreferrer" title={it.href}>
                           {img}
                         </a>
                       ) : (
-                        <span key={it.file}>{img}</span>
+                        <span key={it.file || it.src}>{img}</span>
                       );
                     })}
                   </p>

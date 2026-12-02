@@ -24,7 +24,8 @@ const titleOf = (svg: string) => (svg.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?
  * Pure function: no DOM, no network, so it runs in the browser, in Node and in CI.
  */
 export function renderProfile(profile: Profile): RenderResult {
-  const c: Ctx = { p: profile.palette, s: STYLES[profile.template] ?? STYLES.executive };
+  const style = STYLES[profile.template] ?? STYLES.executive;
+  const base: Ctx = { p: profile.palette, s: style };
   const assets: Record<string, string> = {};
   const rows: Row[] = [];
   let section = 0;
@@ -38,6 +39,8 @@ export function renderProfile(profile: Profile): RenderResult {
   };
 
   profile.blocks.forEach((b, bi) => {
+    // A block may repaint some palette roles for itself.
+    const c: Ctx = b.colors && Object.keys(b.colors).length ? { p: { ...profile.palette, ...b.colors }, s: style } : base;
     const prefix = `${String(bi + 1).padStart(2, '0')}-${b.type}`;
 
     if (b.title && b.type !== 'banner' && b.type !== 'buttons' && b.type !== 'footer' && b.type !== 'cta') {
@@ -96,6 +99,12 @@ export function renderProfile(profile: Profile): RenderResult {
         rows.push({ kind: 'images', items: [{ ...save(`${prefix}.svg`, toolbox({ ...b, rows: rowsIn }, c)), width: '100%' }] });
         break;
       }
+      case 'image': {
+        const src = safeUrl(b.url);
+        if (!src || src.startsWith('mailto:')) break;
+        rows.push({ kind: 'images', items: [{ file: '', src, alt: b.alt ?? '', width: `${b.width ?? 100}%`, href: safeUrl(b.link) }] });
+        break;
+      }
       case 'cta':
         if (!b.heading) break;
         spacer();
@@ -117,7 +126,7 @@ function toMarkdown(rows: Row[]): string {
     } else {
       const imgs = row.items.map((it) => {
         const size = (it.width ? ` width="${it.width}"` : '') + (it.height ? ` height="${it.height}"` : '');
-        const img = `<img src="./assets/${it.file}"${size} alt="${esc(it.alt)}" />`;
+        const img = `<img src="${it.src ? esc(it.src) : `./assets/${it.file}`}"${size} alt="${esc(it.alt)}" />`;
         return '  ' + (it.href ? `<a href="${esc(it.href)}">${img}</a>` : img);
       });
       out.push(`<p align="center">\n${imgs.join('\n')}\n</p>`);

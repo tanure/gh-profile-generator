@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { strToU8, zipSync } from 'fflate';
-import { buildAgentPrompt, extractJson, normalizeProfile, SITE_URL, type Profile, type RenderResult } from '../core';
+import { buildAgentPrompt, extractJson, normalizeProfile, restoreImages, stripImages, SITE_URL, type Profile, type RenderResult } from '../core';
+import { embedRemoteImages } from './images';
 import type { PanelProps } from './App';
 
 function download(name: string, data: BlobPart, type: string) {
@@ -42,13 +43,17 @@ export function AiPanel({ profile, setProfile, notify }: PanelProps) {
   const [showPrompt, setShowPrompt] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const importText = (text: string) => {
+  const importText = async (text: string) => {
     try {
-      const next = normalizeProfile(extractJson(text));
+      // Put back the pictures the prompt replaced with "embedded:N" tokens, then load any new image links.
+      const next = normalizeProfile(restoreImages(extractJson(text), stripImages(profile).images));
       setProfile(next);
       setError('');
       setPasted('');
       notify('Profile imported');
+      const resolved = await embedRemoteImages(next);
+      if (resolved.embedded) setProfile(resolved.profile);
+      if (resolved.failed) notify(`${resolved.failed} image link(s) could not be loaded. Upload those pictures in Blocks.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'That is not valid JSON.');
     }

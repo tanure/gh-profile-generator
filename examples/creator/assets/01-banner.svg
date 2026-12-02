@@ -15,6 +15,7 @@
 </style>
 <clipPath id="f"><rect width="1200" height="432.56" rx="28"/></clipPath><g clip-path="url(#f)">
 <rect width="1200" height="432.56" fill="url(#diag)"/>
+
 <circle cx="1060" cy="40" r="230" fill="#FFFFFF" fill-opacity="0.14"/>
 <circle cx="1190" cy="432.56" r="190" fill="#FFFFFF" fill-opacity="0.12"/>
 <circle cx="880" cy="482.56" r="130" fill="#000000" fill-opacity="0.08"/>
@@ -31,5 +32,6 @@
 <text x="292.86" y="359.56" fill="#0A0A0B" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Web performance</text>
 <rect x="378.76" y="338.56" width="135.56" height="32" rx="16" fill="#0A0A0B" fill-opacity="0.14"/>
 <text x="446.54" y="359.56" fill="#0A0A0B" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Accessibility</text>
+
 </g>
 </svg>

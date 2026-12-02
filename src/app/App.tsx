@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeProfile, on, renderProfile, sampleProfile, contrast, type Profile, type Role } from '../core';
 import { AiPanel, ExportPanel, downloadZip } from './panels';
 import { BlocksPanel } from './BlocksPanel';
@@ -35,18 +35,22 @@ export function App() {
   const [tab, setTab] = useState<TabId>('templates');
   const [locks, setLocks] = useState<Locks>({});
   const [toast, setToast] = useState('');
+  const saveFailed = useRef(false);
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      saveFailed.current = false;
     } catch {
-      /* ignore: the editor still works without persistence */
+      // Usually the browser's storage quota, reached with several large pictures.
+      if (!saveFailed.current) setToast('Too large to autosave. Download the ZIP to keep your work.');
+      saveFailed.current = true;
     }
   }, [profile]);
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(''), 2400);
+    const t = setTimeout(() => setToast(''), 3600);
     return () => clearTimeout(t);
   }, [toast]);
 

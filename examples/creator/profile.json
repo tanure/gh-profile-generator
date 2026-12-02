@@ -26,7 +26,7 @@
         "Accessibility"
       ],
       "url": "https://www.youtube.com/",
-      "id": "bmx5zao41hb8"
+      "id": "bmx5zrd6vhws"
     },
     {
       "type": "buttons",
@@ -49,12 +49,12 @@
           "url": "https://bsky.app/"
         }
       ],
-      "id": "bmx5zao41iz8"
+      "id": "bmx5zrd6vig5"
     },
     {
       "type": "text",
       "markdown": "Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a repo you can clone and break.",
-      "id": "bmx5zao41jf8"
+      "id": "bmx5zrd6vj5r"
     },
     {
       "type": "stats",
@@ -76,7 +76,7 @@
           "label": "Newsletter readers"
         }
       ],
-      "id": "bmx5zao41ktk"
+      "id": "bmx5zrd6vky"
     },
     {
       "type": "cards",
@@ -120,7 +120,7 @@
           "url": "https://example.com/workshops"
         }
       ],
-      "id": "bmx5zao41l2r"
+      "id": "bmx5zrd6vl73"
     },
     {
       "type": "list",
@@ -143,7 +143,7 @@
           "body": "How to explain hard things without dumbing them down."
         }
       ],
-      "id": "bmx5zao41mn5"
+      "id": "bmx5zrd6vmgq"
     },
     {
       "type": "cta",
@@ -153,12 +153,12 @@
       "button": "Work with me",
       "note": "Replies within two days",
       "url": "https://example.com/contact",
-      "id": "bmx5zao41nui"
+      "id": "bmx5zrd6vn6v"
     },
     {
       "type": "footer",
       "markdown": "Made with care by Lena Park · [YouTube](https://www.youtube.com/) · [Newsletter](https://example.com/newsletter)",
-      "id": "bmx5zao41omu"
+      "id": "bmx5zrd6vok1"
     }
   ]
 }
