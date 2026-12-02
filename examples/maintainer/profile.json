@@ -25,7 +25,7 @@
         "docs-starter",
         "eslint-plugin-clear"
       ],
-      "id": "bmx5zrd72ppo"
+      "id": "bmx60ch8spfd"
     },
     {
       "type": "buttons",
@@ -48,12 +48,12 @@
           "url": "https://example.com/roadmap"
         }
       ],
-      "id": "bmx5zrd72q8x"
+      "id": "bmx60ch8sqhu"
     },
     {
       "type": "text",
       "markdown": "I maintain a handful of small, well-documented libraries. I care about stable APIs, readable changelogs and making first contributions painless.",
-      "id": "bmx5zrd72re7"
+      "id": "bmx60ch8sr6l"
     },
     {
       "type": "stats",
@@ -75,7 +75,7 @@
           "label": "Issues answered"
         }
       ],
-      "id": "bmx5zrd72s5s"
+      "id": "bmx60ch8sspo"
     },
     {
       "type": "cards",
@@ -131,11 +131,12 @@
           "url": "https://github.com/"
         }
       ],
-      "id": "bmx5zrd72t5p"
+      "id": "bmx60ch8sthi"
     },
     {
       "type": "list",
       "title": "How to contribute",
+      "layout": "timeline",
       "items": [
         {
           "title": "Start with a good first issue",
@@ -154,7 +155,7 @@
           "body": "Reviews are about the code. Everyone here is a volunteer."
         }
       ],
-      "id": "bmx5zrd72upl"
+      "id": "bmx60ch8suz"
     },
     {
       "type": "toolbox",
@@ -163,21 +164,33 @@
         {
           "label": "Languages",
           "items": [
-            "TypeScript",
-            "JavaScript",
-            "Rust"
+            {
+              "name": "TypeScript"
+            },
+            {
+              "name": "JavaScript"
+            },
+            {
+              "name": "Rust"
+            }
           ]
         },
         {
           "label": "Tooling",
           "items": [
-            "Node.js",
-            "Deno",
-            "GitHub Actions"
+            {
+              "name": "Node.js"
+            },
+            {
+              "name": "Deno"
+            },
+            {
+              "name": "GitHub Actions"
+            }
           ]
         }
       ],
-      "id": "bmx5zrd72v2i"
+      "id": "bmx60ch8sv7p"
     },
     {
       "type": "cta",
@@ -187,12 +200,12 @@
       "button": "Become a sponsor",
       "note": "Monthly or one-time",
       "url": "https://github.com/sponsors",
-      "id": "bmx5zrd72wn7"
+      "id": "bmx60ch8swq9"
     },
     {
       "type": "footer",
       "markdown": "MIT licensed · [Code of conduct](https://example.com/coc) · [Security policy](https://example.com/security)",
-      "id": "bmx5zrd72xoa"
+      "id": "bmx60ch8sxa7"
     }
   ]
 }

@@ -24,7 +24,7 @@
         "postgres",
         "oss"
       ],
-      "id": "bmx5zrd6q92"
+      "id": "bmx60ch6g96a"
     },
     {
       "type": "buttons",
@@ -32,27 +32,31 @@
         {
           "label": "blog",
           "url": "https://example.com/blog",
-          "primary": true
+          "primary": true,
+          "icon": "ms:rss_feed"
         },
         {
           "label": "mastodon",
-          "url": "https://example.com"
+          "url": "https://example.com",
+          "icon": "si:mastodon"
         },
         {
           "label": "linkedin",
-          "url": "https://www.linkedin.com/"
+          "url": "https://www.linkedin.com/",
+          "icon": "si:linkedin"
         },
         {
           "label": "email",
-          "url": "mailto:sam@example.com"
+          "url": "mailto:sam@example.com",
+          "icon": "ms:mail"
         }
       ],
-      "id": "bmx5zrd6qa7k"
+      "id": "bmx60ch6gajq"
     },
     {
       "type": "text",
       "markdown": "I work on payment infrastructure: ledgers, queues and the unglamorous plumbing that has to be right. I write about what breaks in production and how we fixed it.",
-      "id": "bmx5zrd6qb85"
+      "id": "bmx60ch6gbgh"
     },
     {
       "type": "stats",
@@ -70,7 +74,7 @@
           "label": "blog posts"
         }
       ],
-      "id": "bmx5zrd6qc6s"
+      "id": "bmx60ch6gck0"
     },
     {
       "type": "cards",
@@ -126,11 +130,13 @@
           "url": "https://example.com/blog"
         }
       ],
-      "id": "bmx5zrd6qd2b"
+      "id": "bmx60ch6gdzj"
     },
     {
       "type": "list",
       "title": "Now",
+      "layout": "rows",
+      "marker": "arrow",
       "items": [
         {
           "title": "Learning",
@@ -141,41 +147,66 @@
           "body": "A simulator for testing ledger invariants under partitions."
         }
       ],
-      "id": "bmx5zrd6qewt"
+      "id": "bmx60ch6gew2"
     },
     {
       "type": "toolbox",
       "title": "Stack",
+      "icons": "auto",
       "rows": [
         {
           "label": "languages",
           "items": [
-            "Rust",
-            "Go",
-            "TypeScript",
-            "Python"
+            {
+              "name": "Rust"
+            },
+            {
+              "name": "Go"
+            },
+            {
+              "name": "TypeScript"
+            },
+            {
+              "name": "Python"
+            }
           ]
         },
         {
           "label": "data",
           "items": [
-            "PostgreSQL",
-            "Kafka",
-            "Redis",
-            "SQLite"
+            {
+              "name": "PostgreSQL"
+            },
+            {
+              "name": "Kafka"
+            },
+            {
+              "name": "Redis"
+            },
+            {
+              "name": "SQLite"
+            }
           ]
         },
         {
           "label": "infra",
           "items": [
-            "Kubernetes",
-            "Terraform",
-            "AWS",
-            "GitHub Actions"
+            {
+              "name": "Kubernetes"
+            },
+            {
+              "name": "Terraform"
+            },
+            {
+              "name": "AWS"
+            },
+            {
+              "name": "GitHub Actions"
+            }
           ]
         }
       ],
-      "id": "bmx5zrd6qf3v"
+      "id": "bmx60ch6gf15"
     },
     {
       "type": "cta",
@@ -184,7 +215,7 @@
       "body": "I enjoy talking about ledgers, queues and failure modes.",
       "button": "say hello",
       "url": "mailto:sam@example.com",
-      "id": "bmx5zrd6qgj4"
+      "id": "bmx60ch6ggaj"
     }
   ]
 }

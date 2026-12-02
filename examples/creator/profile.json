@@ -26,7 +26,7 @@
         "Accessibility"
       ],
       "url": "https://www.youtube.com/",
-      "id": "bmx5zrd6vhws"
+      "id": "bmx60ch8hhl6"
     },
     {
       "type": "buttons",
@@ -34,27 +34,31 @@
         {
           "label": "Subscribe",
           "url": "https://www.youtube.com/",
-          "primary": true
+          "primary": true,
+          "icon": "si:youtube"
         },
         {
           "label": "Newsletter",
-          "url": "https://example.com/newsletter"
+          "url": "https://example.com/newsletter",
+          "icon": "ms:mail"
         },
         {
           "label": "Podcast",
-          "url": "https://example.com/podcast"
+          "url": "https://example.com/podcast",
+          "icon": "ms:podcasts"
         },
         {
           "label": "Bluesky",
-          "url": "https://bsky.app/"
+          "url": "https://bsky.app/",
+          "icon": "si:bluesky"
         }
       ],
-      "id": "bmx5zrd6vig5"
+      "id": "bmx60ch8hie8"
     },
     {
       "type": "text",
-      "markdown": "Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a repo you can clone and break.",
-      "id": "bmx5zrd6vj5r"
+      "markdown": "Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a $\\color{#FB7185}{\\textsf{repo you can clone and break}}$.",
+      "id": "bmx60ch8hjhd"
     },
     {
       "type": "stats",
@@ -76,7 +80,7 @@
           "label": "Newsletter readers"
         }
       ],
-      "id": "bmx5zrd6vky"
+      "id": "bmx60ch8hkjq"
     },
     {
       "type": "cards",
@@ -120,7 +124,7 @@
           "url": "https://example.com/workshops"
         }
       ],
-      "id": "bmx5zrd6vl73"
+      "id": "bmx60ch8hled"
     },
     {
       "type": "list",
@@ -143,7 +147,7 @@
           "body": "How to explain hard things without dumbing them down."
         }
       ],
-      "id": "bmx5zrd6vmgq"
+      "id": "bmx60ch8hmoi"
     },
     {
       "type": "cta",
@@ -153,12 +157,12 @@
       "button": "Work with me",
       "note": "Replies within two days",
       "url": "https://example.com/contact",
-      "id": "bmx5zrd6vn6v"
+      "id": "bmx60ch8hnry"
     },
     {
       "type": "footer",
       "markdown": "Made with care by Lena Park · [YouTube](https://www.youtube.com/) · [Newsletter](https://example.com/newsletter)",
-      "id": "bmx5zrd6vok1"
+      "id": "bmx60ch8hofh"
     }
   ]
 }

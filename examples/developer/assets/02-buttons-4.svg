@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 40" width="92" height="40" role="img" aria-label="email">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 40" width="118" height="40" role="img" aria-label="email">
 <title>email</title>
 <defs>
 <linearGradient id="tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4ADE80"/><stop offset="0.55" stop-color="#22D3EE"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
 <linearGradient id="diag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ADE80"/><stop offset="0.55" stop-color="#22D3EE"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4ADE80"/><stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.6"/><stop offset="1" stop-color="#FACC15" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x="0.75" y="0.75" width="90.5" height="38.5" rx="7.25" fill="#060A07" stroke="#4ADE80" stroke-width="1.5"/><text x="46" y="25.5" fill="#E6F5EA" font-family="'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="0.4" text-anchor="middle">email</text>
+<rect x="0.75" y="0.75" width="116.5" height="38.5" rx="7.25" fill="#060A07" stroke="#4ADE80" stroke-width="1.5"/><svg x="16" y="11" width="18" height="18" viewBox="0 -960 960 960" fill="#4ADE80"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm340-302L140-685v465h680v-465L480-462Zm0-60 336-218H145l335 218ZM140-685v-55 520-465Z"/></svg><text x="72" y="25.5" fill="#E6F5EA" font-family="'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="0.4" text-anchor="middle">email</text>
 </svg>

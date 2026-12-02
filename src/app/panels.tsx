@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { strToU8, zipSync } from 'fflate';
 import { buildAgentPrompt, extractJson, normalizeProfile, restoreImages, stripImages, SITE_URL, type Profile, type RenderResult } from '../core';
-import { embedRemoteImages } from './images';
 import type { PanelProps } from './App';
 
 function download(name: string, data: BlobPart, type: string) {
@@ -43,17 +42,14 @@ export function AiPanel({ profile, setProfile, notify }: PanelProps) {
   const [showPrompt, setShowPrompt] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const importText = async (text: string) => {
+  const importText = (text: string) => {
     try {
-      // Put back the pictures the prompt replaced with "embedded:N" tokens, then load any new image links.
+      // Put back the uploaded pictures the prompt replaced with "embedded:N" tokens.
       const next = normalizeProfile(restoreImages(extractJson(text), stripImages(profile).images));
       setProfile(next);
       setError('');
       setPasted('');
       notify('Profile imported');
-      const resolved = await embedRemoteImages(next);
-      if (resolved.embedded) setProfile(resolved.profile);
-      if (resolved.failed) notify(`${resolved.failed} image link(s) could not be loaded. Upload those pictures in Blocks.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'That is not valid JSON.');
     }
@@ -192,7 +188,8 @@ git push`}</pre>
       <section className="step">
         <h3>Good to know</h3>
         <ul className="howto">
-          <li>GitHub strips CSS and scripts from READMEs, so the design is drawn as SVG images. Text blocks and the footer stay real text.</li>
+          <li>GitHub strips CSS and scripts from READMEs, so the design is drawn as SVG images. Markdown blocks and the footer stay real text.</li>
+          <li>Pictures and icons you reference by URL are downloaded and copied into the SVG files, so the README keeps working if the original link goes away. If a site refuses direct loading, the picture is fetched through the wsrv.nl image proxy.</li>
           <li>Every image carries alt text built from its content, for screen readers and search.</li>
           <li>Images scale with the page. On phones, text inside cards gets small; keep it short.</li>
           <li>The images use system fonts, so they look slightly different on each operating system.</li>

@@ -47,13 +47,7 @@ I maintain a handful of small, well-documented libraries. I care about stable AP
 </p>
 
 <p align="center">
-  <img src="./assets/06-list-1.svg" width="49%" alt="Start with a good first issue: Each repo keeps a short, curated list with context and pointers." />
-  <img src="./assets/06-list-2.svg" width="49%" alt="Open a discussion first: For new features, agree on the API before writing the code." />
-</p>
-
-<p align="center">
-  <img src="./assets/06-list-3.svg" width="49%" alt="Small pull requests: One change per PR, with a test and a changelog line." />
-  <img src="./assets/06-list-4.svg" width="49%" alt="Be kind: Reviews are about the code. Everyone here is a volunteer." />
+  <img src="./assets/06-list.svg" width="100%" alt="Start with a good first issue: Each repo keeps a short, curated list with context and pointers.. Open a discussion first: For new features, agree on the API before writing the code.. Small pull requests: One change per PR, with a test and a changelog line.. Be kind: Reviews are about the code. Everyone here is a volunteer." />
 </p>
 
 <br />

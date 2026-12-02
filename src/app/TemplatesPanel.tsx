@@ -4,7 +4,7 @@ import type { PanelProps } from './App';
 
 const dataUri = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
-export function TemplatesPanel({ profile, setProfile, notify }: PanelProps) {
+export function TemplatesPanel({ profile, setProfile, notify, onStartEmpty }: PanelProps & { onStartEmpty: () => void }) {
   // Thumbnails are drawn with the palette you are using, so you see your colours in every style.
   const thumbs = useMemo(
     () =>
@@ -25,6 +25,27 @@ export function TemplatesPanel({ profile, setProfile, notify }: PanelProps) {
         A template is a visual style. Switching style keeps your content and your palette. Loading the sample replaces your blocks with the
         template's example.
       </p>
+      <section className="tpl empty">
+        <div className="tpl-meta">
+          <div>
+            <strong>Start empty</strong>
+            <span className="sub">Build it block by block</span>
+          </div>
+          <p>Removes every block and keeps the style and palette you have selected. You then add only the blocks you want.</p>
+          <div className="row">
+            <button
+              className="btn small"
+              onClick={() => {
+                if (profile.blocks.length && !window.confirm('Remove all blocks and start from an empty profile?')) return;
+                setProfile((p) => ({ ...p, blocks: [] }));
+                onStartEmpty();
+              }}
+            >
+              Start with an empty profile
+            </button>
+          </div>
+        </div>
+      </section>
       {TEMPLATES.map((t) => {
         const active = profile.template === t.id;
         return (

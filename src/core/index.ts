@@ -3,6 +3,6 @@ export * from './color';
 export * from './style';
 export * from './templates';
 export * from './agent';
-export { isEmbeddedImage } from './blocks';
+export * from './resources';
 export { renderProfile, safeUrl, SITE_URL } from './render';
-export { mdToHtml, inlineMd } from './markdown';
+export { mdToHtml, inlineMd, colorText } from './markdown';

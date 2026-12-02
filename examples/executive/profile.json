@@ -25,7 +25,7 @@
         "Mentor"
       ],
       "url": "https://example.com",
-      "id": "bmx5zrd6e0of"
+      "id": "bmx60ch600y"
     },
     {
       "type": "buttons",
@@ -48,12 +48,12 @@
           "url": "https://www.youtube.com/"
         }
       ],
-      "id": "bmx5zrd6e1lb"
+      "id": "bmx60ch6019t"
     },
     {
       "type": "text",
       "markdown": "I help companies modernize legacy systems, keep cloud costs under control and bring AI into the way their teams deliver software.\n\nBased in Lisbon, working with teams across Europe and the Americas.",
-      "id": "bmx5zrd6e2xs"
+      "id": "bmx60ch602f0"
     },
     {
       "type": "stats",
@@ -75,7 +75,7 @@
           "label": "Engineers mentored"
         }
       ],
-      "id": "bmx5zrd6e3lk"
+      "id": "bmx60ch603bx"
     },
     {
       "type": "cards",
@@ -119,7 +119,7 @@
           "url": "https://example.com/advisory"
         }
       ],
-      "id": "bmx5zrd6e49a"
+      "id": "bmx60ch60414"
     },
     {
       "type": "list",
@@ -142,7 +142,7 @@
           "body": "Designing with the invoice in mind from day one."
         }
       ],
-      "id": "bmx5zrd6e537"
+      "id": "bmx60ch6053d"
     },
     {
       "type": "toolbox",
@@ -151,31 +151,53 @@
         {
           "label": "Languages",
           "items": [
-            "C#",
-            "TypeScript",
-            "Python",
-            "Go"
+            {
+              "name": "C#"
+            },
+            {
+              "name": "TypeScript"
+            },
+            {
+              "name": "Python"
+            },
+            {
+              "name": "Go"
+            }
           ]
         },
         {
           "label": "Cloud & platform",
           "items": [
-            "Azure",
-            "Kubernetes",
-            "Docker",
-            "Terraform"
+            {
+              "name": "Azure"
+            },
+            {
+              "name": "Kubernetes"
+            },
+            {
+              "name": "Docker"
+            },
+            {
+              "name": "Terraform"
+            }
           ]
         },
         {
           "label": "Data",
           "items": [
-            "PostgreSQL",
-            "Redis",
-            "Kafka"
+            {
+              "name": "PostgreSQL"
+            },
+            {
+              "name": "Redis"
+            },
+            {
+              "name": "Kafka"
+            }
           ]
         }
       ],
-      "id": "bmx5zrd6e6rk"
+      "id": "bmx60ch606z1"
     },
     {
       "type": "cta",
@@ -185,12 +207,12 @@
       "button": "Schedule a call",
       "note": "30-minute session · No commitment",
       "url": "https://example.com/call",
-      "id": "bmx5zrd6e7v6"
+      "id": "bmx60ch607bw"
     },
     {
       "type": "footer",
       "markdown": "© 2026 Morgan Reyes · [example.com](https://example.com)",
-      "id": "bmx5zrd6e8pe"
+      "id": "bmx60ch608re"
     }
   ]
 }

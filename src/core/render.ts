@@ -1,4 +1,5 @@
-import { banner, button, cards, cta, esc, header, list, stat, toolbox, type Ctx, type Svg } from './blocks';
+import { banner, button, cards, cta, divider, esc, header, list, stat, table, toolbox, type Ctx, type Svg } from './blocks';
+import type { Resources } from './resources';
 import { inlineMd } from './markdown';
 import { STYLES } from './style';
 import type { Profile, RenderResult, Row } from './types';
@@ -23,9 +24,9 @@ const titleOf = (svg: string) => (svg.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?
  * Turn a profile into a README plus the SVG files it references.
  * Pure function: no DOM, no network, so it runs in the browser, in Node and in CI.
  */
-export function renderProfile(profile: Profile): RenderResult {
+export function renderProfile(profile: Profile, resources: Resources = {}): RenderResult {
   const style = STYLES[profile.template] ?? STYLES.executive;
-  const base: Ctx = { p: profile.palette, s: style };
+  const base: Ctx = { p: profile.palette, s: style, res: resources };
   const assets: Record<string, string> = {};
   const rows: Row[] = [];
   let section = 0;
@@ -40,10 +41,10 @@ export function renderProfile(profile: Profile): RenderResult {
 
   profile.blocks.forEach((b, bi) => {
     // A block may repaint some palette roles for itself.
-    const c: Ctx = b.colors && Object.keys(b.colors).length ? { p: { ...profile.palette, ...b.colors }, s: style } : base;
+    const c: Ctx = b.colors && Object.keys(b.colors).length ? { p: { ...profile.palette, ...b.colors }, s: style, res: resources } : base;
     const prefix = `${String(bi + 1).padStart(2, '0')}-${b.type}`;
 
-    if (b.title && b.type !== 'banner' && b.type !== 'buttons' && b.type !== 'footer' && b.type !== 'cta') {
+    if (b.title && !['banner', 'buttons', 'footer', 'cta', 'heading', 'divider'].includes(b.type)) {
       section++;
       spacer();
       rows.push({ kind: 'images', items: [{ ...save(`${prefix}-title.svg`, header(b.title, section, c)), width: '100%' }] });
@@ -89,12 +90,40 @@ export function renderProfile(profile: Profile): RenderResult {
       case 'list': {
         const items = b.items.filter((it) => it.title);
         if (!items.length) break;
-        const all = list({ ...b, items }, c).map((svg, i) => ({ ...save(`${prefix}-${i + 1}.svg`, svg), width: '49%' }));
-        chunk(all, 2).forEach((group) => rows.push({ kind: 'images', items: group }));
+        const drawn = list({ ...b, items }, c);
+        if (drawn.single) {
+          rows.push({ kind: 'images', items: [{ ...save(`${prefix}.svg`, drawn.svgs[0]), width: '100%' }] });
+        } else {
+          const all = drawn.svgs.map((svg, i) => ({ ...save(`${prefix}-${i + 1}.svg`, svg), width: '49%' }));
+          chunk(all, 2).forEach((group) => rows.push({ kind: 'images', items: group }));
+        }
         break;
       }
+      case 'table': {
+        const columns = b.columns.slice(0, 6);
+        const body = b.rows.filter((row) => row.some((cell) => cell.trim()));
+        if (!columns.length) break;
+        if (b.style === 'markdown') {
+          const cell = (v: string | undefined) => (v ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ') || ' ';
+          const lines = [`| ${columns.map(cell).join(' | ')} |`, `| ${columns.map(() => '---').join(' | ')} |`, ...body.map((row) => `| ${columns.map((_, i) => cell(row[i])).join(' | ')} |`)];
+          rows.push({ kind: 'markdown', text: lines.join('\n') });
+        } else {
+          rows.push({ kind: 'images', items: [{ ...save(`${prefix}.svg`, table({ ...b, columns, rows: body }, c)), width: '100%' }] });
+        }
+        break;
+      }
+      case 'heading':
+        if (!b.text.trim()) break;
+        section++;
+        spacer();
+        rows.push({ kind: 'images', items: [{ ...save(`${prefix}.svg`, header(b.text, section, c)), width: '100%' }] });
+        break;
+      case 'divider':
+        if (b.style === 'space') rows.push({ kind: 'spacer' });
+        else rows.push({ kind: 'images', items: [{ ...save(`${prefix}.svg`, divider(b, c)), width: '100%' }] });
+        break;
       case 'toolbox': {
-        const rowsIn = b.rows.map((row) => ({ ...row, items: row.items.filter(Boolean) })).filter((row) => row.items.length);
+        const rowsIn = b.rows.map((row) => ({ ...row, items: row.items.filter((it) => it.name) })).filter((row) => row.items.length);
         if (!rowsIn.length) break;
         rows.push({ kind: 'images', items: [{ ...save(`${prefix}.svg`, toolbox({ ...b, rows: rowsIn }, c)), width: '100%' }] });
         break;

@@ -7,11 +7,12 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "render": "tsx scripts/render.ts",
-    "examples": "tsx scripts/render.ts --examples"
+    "examples": "tsx scripts/render.ts --examples",
+    "test": "tsc --noEmit && tsx scripts/smoke.ts"
   },
   "dependencies": {
     "fflate": "^0.8.2",

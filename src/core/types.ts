@@ -14,10 +14,20 @@ export type TemplateId = (typeof TEMPLATE_IDS)[number];
 export const ICONS = ['none', 'spark', 'cloud', 'chart', 'book', 'code', 'rocket', 'video', 'heart', 'star', 'users', 'terminal', 'pen'] as const;
 export type IconId = (typeof ICONS)[number];
 
+/**
+ * An icon reference:
+ *  - "si:docker"     a brand icon from Simple Icons
+ *  - "ms:database"   a Google Material Symbols icon
+ *  - "https://…"     any image or SVG file
+ * Cards also accept the built-in names in ICONS.
+ */
+export type IconSpec = string;
+
 export interface LinkItem {
   label: string;
   url: string;
   primary?: boolean;
+  icon?: IconSpec;
 }
 
 export interface StatItem {
@@ -28,7 +38,7 @@ export interface StatItem {
 }
 
 export interface CardItem {
-  icon?: IconId;
+  icon?: IconId | IconSpec;
   eyebrow?: string;
   title: string;
   body?: string;
@@ -47,9 +57,16 @@ export interface ListItem {
   color?: string;
 }
 
+export interface ToolItem {
+  name: string;
+  /** Overrides the automatic icon; "none" hides it. */
+  icon?: IconSpec;
+  color?: string;
+}
+
 export interface ToolboxRow {
   label: string;
-  items: string[];
+  items: ToolItem[];
 }
 
 interface Base {
@@ -94,11 +111,32 @@ export interface CardsBlock extends Base {
 }
 export interface ListBlock extends Base {
   type: 'list';
+  /** tiles: two columns of cards. rows: one compact panel. timeline: a vertical line with steps. */
+  layout?: 'tiles' | 'rows' | 'timeline';
+  marker?: 'number' | 'check' | 'dot' | 'arrow';
   items: ListItem[];
 }
 export interface ToolboxBlock extends Base {
   type: 'toolbox';
+  /** auto: look up a brand icon for each item by its name. */
+  icons?: 'none' | 'auto';
   rows: ToolboxRow[];
+}
+export interface TableBlock extends Base {
+  type: 'table';
+  columns: string[];
+  rows: string[][];
+  /** image: drawn in your palette. markdown: a native GitHub table with selectable text. */
+  style?: 'image' | 'markdown';
+}
+/** A standalone section heading, drawn in the template's heading style. */
+export interface HeadingBlock extends Base {
+  type: 'heading';
+  text: string;
+}
+export interface DividerBlock extends Base {
+  type: 'divider';
+  style?: 'line' | 'gradient' | 'dots' | 'space';
 }
 export interface CtaBlock extends Base {
   type: 'cta';
@@ -130,12 +168,15 @@ export type Block =
   | CardsBlock
   | ListBlock
   | ToolboxBlock
+  | TableBlock
+  | HeadingBlock
+  | DividerBlock
   | CtaBlock
   | ImageBlock
   | FooterBlock;
 
 export type BlockType = Block['type'];
-export const BLOCK_TYPES: BlockType[] = ['banner', 'buttons', 'text', 'stats', 'cards', 'list', 'toolbox', 'image', 'cta', 'footer'];
+export const BLOCK_TYPES: BlockType[] = ['banner', 'buttons', 'text', 'stats', 'cards', 'list', 'toolbox', 'table', 'image', 'heading', 'divider', 'cta', 'footer'];
 
 export interface Profile {
   version: 1;

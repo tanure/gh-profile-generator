@@ -13,7 +13,7 @@
 
 <br />
 
-Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a repo you can clone and break.
+Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a $\color{#FB7185}{\textsf{repo you can clone and break}}$.
 
 <br />
 

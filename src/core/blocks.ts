@@ -1,13 +1,16 @@
 import { mix, on, contrast, isHex } from './color';
 import { MONO, type Style } from './style';
+import { isEmbeddedImage, isVectorIcon, brandIcon, type Resources } from './resources';
 import type {
   BannerBlock,
   CardItem,
   CardsBlock,
   CtaBlock,
   IconId,
+  DividerBlock,
   LinkItem,
   ListBlock,
+  TableBlock,
   Palette,
   StatsBlock,
   ToolboxBlock,
@@ -16,6 +19,8 @@ import type {
 export interface Ctx {
   p: Palette;
   s: Style;
+  /** Downloaded pictures and icons, keyed by the reference used in the profile. */
+  res: Resources;
 }
 
 export interface Svg {
@@ -89,8 +94,8 @@ const fit = (s: string, max: number, avail: number, factor: number) =>
 
 const label = (s: string, c: Ctx) => (c.s.upper ? s.toUpperCase() : s);
 
-/** Only embedded raster images can be drawn: GitHub blocks external requests from inside an SVG. */
-export const isEmbeddedImage = (s: unknown): s is string => typeof s === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
+/** A picture is drawable once it is embedded: either stored that way, or downloaded into the resources. */
+const embedded = (v: string | undefined, c: Ctx): string | undefined => (isEmbeddedImage(v) ? v : v && isEmbeddedImage(c.res[v]) ? c.res[v] : undefined);
 
 function picture(href: string, x: number, y: number, w: number, h: number, rx: number, id: string): string {
   return (
@@ -176,7 +181,7 @@ export function banner(b: BannerBlock, c: Ctx): Svg {
   const out: string[] = [PULSE_CSS];
   let y: number;
   let H: number;
-  const img = isEmbeddedImage(b.image) ? b.image : undefined;
+  const img = embedded(b.image, c);
   const side = img && b.imagePlacement !== 'background' ? img : undefined;
   const cover = img && b.imagePlacement === 'background' ? img : undefined;
   /** Full-bleed photo with a veil of `fill` on top so the text stays readable. */
@@ -423,13 +428,16 @@ export function button(item: LinkItem, c: Ctx): Svg {
   const lab = mono ? (item.primary ? `> ${item.label}` : item.label) : label(item.label, c);
   const spacing = s.upper ? 2 : 0.4;
   const size = s.upper ? 13 : 15;
-  const w = Math.max(70, Math.round(tw(lab, size, mono ? 0.61 : 0.6, spacing) + 44));
-  const rx = Math.min(s.radius, 20);
   const fill = item.primary ? p.primary : p.background;
   const ink = item.primary ? on(p.primary) : p.text;
+  const glyph = drawIcon(item.icon, 16, 11, 18, item.primary ? ink : p.primary, c);
+  const off = glyph ? 26 : 0;
+  const w = Math.max(70, Math.round(tw(lab, size, mono ? 0.61 : 0.6, spacing) + 44 + off));
+  const rx = Math.min(s.radius, 20);
   const body =
     `<rect x="0.75" y="0.75" width="${w - 1.5}" height="38.5" rx="${Math.max(0, rx - 0.75)}" fill="${fill}" stroke="${p.primary}" stroke-width="1.5"/>` +
-    text(w / 2, 25.5, lab, { size, fill: ink, family: mono ? MONO : s.body, weight: 700, spacing, anchor: 'middle' });
+    glyph +
+    text((w + off) / 2, 25.5, lab, { size, fill: ink, family: mono ? MONO : s.body, weight: 700, spacing, anchor: 'middle' });
   return doc(w, 40, item.label, body, c);
 }
 
@@ -557,9 +565,23 @@ const ICON_PATHS: Record<Exclude<IconId, 'none'>, string> = {
   pen: 'M8 40l3-11L32 8l8 8-21 21zM27 13l8 8M8 40l11-3',
 };
 
-function icon(id: IconId | undefined, x: number, y: number, col: string): string {
-  if (!id || id === 'none') return '';
-  return `<g transform="translate(${x} ${y})"><path d="${ICON_PATHS[id]}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+/**
+ * Draw an icon in a size x size box. `spec` is a built-in name, or a reference
+ * ("si:…", "ms:…", https URL) that has been downloaded into the resources.
+ * Returns '' when there is nothing to draw, so callers can fall back.
+ */
+export function drawIcon(spec: string | undefined, x: number, y: number, size: number, col: string, c: Ctx): string {
+  if (!spec || spec === 'none') return '';
+  if (spec in ICON_PATHS) {
+    return `<g transform="translate(${r(x)} ${r(y)}) scale(${r(size / 48)})"><path d="${ICON_PATHS[spec as Exclude<IconId, 'none'>]}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }
+  const v = c.res[spec];
+  if (isVectorIcon(v)) {
+    const [viewBox, ...paths] = v.slice(5).split('|');
+    return `<svg x="${r(x)}" y="${r(y)}" width="${size}" height="${size}" viewBox="${viewBox}" fill="${col}">${paths.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+  }
+  if (isEmbeddedImage(v)) return `<image href="${v}" x="${r(x)}" y="${r(y)}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet"/>`;
+  return '';
 }
 
 // ------------------------------------------------------------------ cards
@@ -586,7 +608,7 @@ export function cards(b: CardsBlock, c: Ctx): Svg[] {
   const pad = 28;
   const titleChars = Math.floor((w - pad * 2) / (23 * s.headFactor));
   const bodyChars = cols === 2 ? 70 : 45;
-  const hasImg = b.items.some((it) => isEmbeddedImage(it.image));
+  const hasImg = b.items.some((it) => embedded(it.image, c));
   const imgH = cols === 2 ? 220 : 170;
   const hasEyebrow = b.items.some((it) => it.eyebrow);
   const hasTop = !hasImg && b.items.some((it) => (it.icon && it.icon !== 'none') || it.eyebrow);
@@ -609,17 +631,18 @@ export function cards(b: CardsBlock, c: Ctx): Svg[] {
     if (hasImg) {
       const rx = s.radius;
       out.push(`<clipPath id="ci"><path d="M0 ${imgH}V${rx}a${rx} ${rx} 0 0 1 ${rx}-${rx}H${w - rx}a${rx} ${rx} 0 0 1 ${rx} ${rx}V${imgH}z"/></clipPath><g clip-path="url(#ci)">`);
-      if (isEmbeddedImage(it.image)) {
-        out.push(`<image href="${it.image}" width="${w}" height="${imgH}" preserveAspectRatio="xMidYMid slice"/>`);
+      const cover = embedded(it.image, c);
+      if (cover) {
+        out.push(`<image href="${cover}" width="${w}" height="${imgH}" preserveAspectRatio="xMidYMid slice"/>`);
       } else {
-        out.push(`<rect width="${w}" height="${imgH}" fill="${col}" fill-opacity="0.14"/>` + icon(it.icon && it.icon !== 'none' ? it.icon : 'spark', w / 2 - 24, imgH / 2 - 24, col));
+        out.push(`<rect width="${w}" height="${imgH}" fill="${col}" fill-opacity="0.14"/>` + (drawIcon(it.icon, w / 2 - 24, imgH / 2 - 24, 48, col, c) || drawIcon('spark', w / 2 - 24, imgH / 2 - 24, 48, col, c)));
       }
       out.push(`<rect y="${imgH - 4}" width="${w}" height="4" fill="${col}"/></g>`);
       if (it.eyebrow) out.push(text(pad, imgH + 32, label(it.eyebrow, c), { size: 12, fill: col, family: s.body, weight: 700, spacing: s.upper ? 2 : 0.6 }));
     }
     if (hasTop) {
       const hasIcon = it.icon && it.icon !== 'none';
-      out.push(icon(it.icon, pad, 30, col));
+      out.push(drawIcon(it.icon, pad, 30, 48, col, c));
       if (it.eyebrow) {
         out.push(
           text(hasIcon ? w - pad : pad, 62, label(it.eyebrow, c), {
@@ -647,18 +670,86 @@ export function cards(b: CardsBlock, c: Ctx): Svg[] {
 
 // ------------------------------------------------------------------ list
 
-export function list(b: ListBlock, c: Ctx): Svg[] {
+type Marker = NonNullable<ListBlock['marker']>;
+
+function marker(kind: Marker, i: number, x: number, y: number, col: string, _c: Ctx, size = 34): string {
+  if (kind === 'check') {
+    return `<circle cx="${x + size / 2}" cy="${y - size * 0.36}" r="${size / 2}" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="2"/><path d="M${x + size * 0.28} ${y - size * 0.36}l${size * 0.15} ${size * 0.16} ${size * 0.3}-${size * 0.32}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  if (kind === 'dot') return `<circle cx="${x + size / 2}" cy="${y - size * 0.36}" r="${size * 0.26}" fill="${col}"/><circle cx="${x + size / 2}" cy="${y - size * 0.36}" r="${size * 0.48}" fill="none" stroke="${col}" stroke-opacity="0.35" stroke-width="2"/>`;
+  if (kind === 'arrow') return `<path d="M${x + 2} ${y - size * 0.36}h${size - 8}m-${size * 0.3}-${size * 0.26}l${size * 0.3} ${size * 0.26}-${size * 0.3} ${size * 0.26}" fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return text(x, y, String(i + 1).padStart(2, '0'), { size, fill: col, family: MONO, weight: 800 });
+}
+
+/** Returns one SVG per item for the tiles layout, or a single SVG for rows and timeline. */
+export function list(b: ListBlock, c: Ctx): { svgs: Svg[]; single: boolean } {
   const { p, s } = c;
+  const kind: Marker = b.marker ?? 'number';
+  const layout = b.layout ?? 'tiles';
+  const tight = s.head === MONO ? -0.6 : -0.2;
+  const alt = b.items.map((it) => [it.title, it.body].filter(Boolean).join(': ')).join('. ');
+
+  if (layout === 'rows') {
+    const out: string[] = [];
+    let y = 0;
+    b.items.forEach((it, i) => {
+      const col = pick(it.color, accent(c, i));
+      const body = wrap(it.body ?? '', 118, 2);
+      const h = 66 + body.length * 24 + (body.length ? 10 : 0);
+      if (i) out.push(`<rect x="32" y="${y}" width="${W - 64}" height="1" fill="${p.border}"/>`);
+      out.push(marker(kind, i, 34, y + 50, col, c, 30));
+      out.push(text(104, y + 44, wrap(it.title, 70, 1)[0] ?? '', { size: 21, fill: p.text, family: s.head, weight: s.headWeight, spacing: tight }));
+      body.forEach((line, k) => out.push(text(104, y + 72 + k * 24, line, { size: 15.5, fill: p.muted, family: s.body })));
+      y += h;
+    });
+    const fill = s.card === 'outline' || s.card === 'flat' ? p.background : p.surface;
+    const frame = `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${y - 1.5}" rx="${s.radius}" fill="${fill}" stroke="${p.border}" stroke-width="1.5"${s.card === 'leftbar' ? ' stroke-dasharray="6 5"' : ''}/>`;
+    return { svgs: [doc(W, y, alt, frame + out.join(''), c)], single: true };
+  }
+
+  if (layout === 'timeline') {
+    const out: string[] = [];
+    const nodes: [number, string][] = [];
+    let y = 20;
+    b.items.forEach((it, i) => {
+      const col = pick(it.color, accent(c, i));
+      const body = wrap(it.body ?? '', 112, 3);
+      nodes.push([y + 26, col]);
+      out.push(text(104, y + 34, wrap(it.title, 70, 1)[0] ?? '', { size: 22, fill: p.text, family: s.head, weight: s.headWeight, spacing: tight }));
+      body.forEach((line, k) => out.push(text(104, y + 64 + k * 24, line, { size: 15.5, fill: p.muted, family: s.body })));
+      y += 62 + body.length * 24 + 26;
+    });
+    const h = y;
+    const line = nodes.length > 1 ? `<rect x="50" y="${nodes[0][0]}" width="3" height="${nodes[nodes.length - 1][0] - nodes[0][0]}" fill="url(#tl)"/>` : '';
+    const dots = nodes
+      .map(([ny, col], i) => {
+        const inner =
+          kind === 'number'
+            ? text(51.5, ny + 5.5, String(i + 1), { size: 15, fill: on(col), family: MONO, weight: 800, anchor: 'middle' })
+            : kind === 'check'
+              ? `<path d="M44 ${ny}l5 5.5 10-11" fill="none" stroke="${on(col)}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+              : kind === 'arrow'
+                ? `<path d="M44 ${ny}h14m-5-5l5 5-5 5" fill="none" stroke="${on(col)}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+                : `<circle cx="51.5" cy="${ny}" r="5" fill="${on(col)}"/>`;
+        return `<circle cx="51.5" cy="${ny}" r="20" fill="${p.background}"/><circle cx="51.5" cy="${ny}" r="16" fill="${col}"/>${inner}`;
+      })
+      .join('');
+    const defs = `<defs><linearGradient id="tl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.primary}"/><stop offset="0.5" stop-color="${p.accent1}"/><stop offset="1" stop-color="${p.accent2}"/></linearGradient></defs>`;
+    const bg = `<rect width="${W}" height="${h}" rx="${s.radius}" fill="${p.background}"/><rect x="0.75" y="0.75" width="${W - 1.5}" height="${h - 1.5}" rx="${s.radius}" fill="none" stroke="${p.border}" stroke-width="1.5"/>`;
+    return { svgs: [doc(W, h, alt, defs + bg + line + dots + out.join(''), c)], single: true };
+  }
+
   const w = 592;
   const m = b.items.map((it) => wrap(it.body ?? '', 56, 3));
   const h = Math.max(110, 78 + Math.max(...m.map((l) => l.length), 0) * 24 + 26);
-  return b.items.map((it, i) => {
+  const svgs = b.items.map((it, i) => {
     const col = pick(it.color, accent(c, i));
-    const out = [shell(w, h, col, c), text(28, 66, String(i + 1).padStart(2, '0'), { size: 34, fill: col, family: MONO, weight: 800 })];
-    out.push(text(96, 58, wrap(it.title, Math.floor(460 / (22 * s.headFactor)), 1)[0] ?? '', { size: 22, fill: p.text, family: s.head, weight: s.headWeight, spacing: s.head === MONO ? -0.6 : -0.2 }));
+    const out = [shell(w, h, col, c), marker(kind, i, 28, 66, col, c)];
+    out.push(text(96, 58, wrap(it.title, Math.floor(460 / (22 * s.headFactor)), 1)[0] ?? '', { size: 22, fill: p.text, family: s.head, weight: s.headWeight, spacing: tight }));
     m[i].forEach((line, k) => out.push(text(96, 88 + k * 24, line, { size: 15.5, fill: p.muted, family: s.body })));
     return doc(w, h, [it.title, it.body].filter(Boolean).join(': '), out.join(''), c);
   });
+  return { svgs, single: false };
 }
 
 // ------------------------------------------------------------------ toolbox
@@ -677,25 +768,27 @@ export function toolbox(b: ToolboxBlock, c: Ctx): Svg {
   const { p, s } = c;
   const left = 250;
   const right = W - 32;
+  const family = s.head === MONO ? MONO : s.body;
   const out: string[] = [];
   let y = 30;
   let n = 0;
   b.rows.forEach((row, ri) => {
-    if (ri) {
-      out.push(`<rect x="32" y="${y - 10}" width="${W - 64}" height="1" fill="${p.border}"/>`);
-    }
-    out.push(text(32, y + 27, label(row.label, c).slice(0, 22), { size: s.upper ? 13 : 15, fill: p.muted, family: s.head === MONO ? MONO : s.body, weight: 700, spacing: s.upper ? 2.4 : 0.2 }));
+    if (ri) out.push(`<rect x="32" y="${y - 10}" width="${W - 64}" height="1" fill="${p.border}"/>`);
+    out.push(text(32, y + 27, label(row.label, c).slice(0, 22), { size: s.upper ? 13 : 15, fill: p.muted, family, weight: 700, spacing: s.upper ? 2.4 : 0.2 }));
     let x = left;
-    row.items.forEach((name) => {
-      const col = TECH[name.toLowerCase()] ?? accent(c, n);
-      const pw = tw(name, 16, 0.6) + 54;
+    row.items.forEach((item) => {
+      const col = pick(item.color, TECH[item.name.toLowerCase()] ?? accent(c, n));
+      const spec = item.icon === 'none' ? undefined : item.icon || (b.icons === 'auto' ? brandIcon(item.name) : undefined);
+      const glyph = drawIcon(spec, x + 14, y + 11, 20, col, c);
+      const pw = tw(item.name, 16, 0.6) + (glyph ? 62 : 54);
       if (x + pw > right && x > left) {
         x = left;
         y += 52;
       }
       out.push(`<rect x="${r(x)}" y="${y}" width="${r(pw)}" height="42" rx="${Math.min(s.radius + 6, 21)}" fill="${col}" fill-opacity="0.10" stroke="${col}" stroke-opacity="0.55" stroke-width="1.5"/>`);
-      out.push(`<circle cx="${r(x + 22)}" cy="${y + 21}" r="6" fill="${col}"/>`);
-      out.push(text(x + 38, y + 27, name, { size: 16, fill: p.text, family: s.head === MONO ? MONO : s.body, weight: 600 }));
+      // Recompute at the final position: the pill may have wrapped to a new line.
+      out.push(glyph ? drawIcon(spec, x + 14, y + 11, 20, col, c) : `<circle cx="${r(x + 22)}" cy="${y + 21}" r="6" fill="${col}"/>`);
+      out.push(text(x + (glyph ? 44 : 38), y + 27, item.name, { size: 16, fill: p.text, family, weight: 600 }));
       x += pw + 14;
       n++;
     });
@@ -704,8 +797,59 @@ export function toolbox(b: ToolboxBlock, c: Ctx): Svg {
   const h = y + 8;
   const fill = s.card === 'outline' || s.card === 'flat' ? p.background : p.surface;
   const frame = `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${h - 1.5}" rx="${s.radius}" fill="${fill}" stroke="${p.border}" stroke-width="1.5"${s.card === 'leftbar' ? ' stroke-dasharray="6 5"' : ''}/>`;
-  const alt = b.rows.map((row) => `${row.label}: ${row.items.join(', ')}`).join('. ');
+  const alt = b.rows.map((row) => `${row.label}: ${row.items.map((it) => it.name).join(', ')}`).join('. ');
   return doc(W, h, alt, frame + out.join(''), c);
+}
+
+// ------------------------------------------------------------------ table
+
+export function table(b: TableBlock, c: Ctx): Svg {
+  const { p, s } = c;
+  const n = Math.max(1, b.columns.length);
+  const colW = W / n;
+  const chars = Math.max(6, Math.floor((colW - 48) / (16 * 0.56)));
+  const family = s.head === MONO ? MONO : s.body;
+  const out: string[] = [];
+  const headH = 56;
+  b.columns.forEach((col, i) => {
+    out.push(text(24 + i * colW, 35, label(col, c).slice(0, chars + 4), { size: s.upper ? 13 : 15, fill: p.primary, family, weight: 800, spacing: s.upper ? 2.2 : 0.3 }));
+  });
+  let y = headH;
+  b.rows.forEach((row, ri) => {
+    const cells = b.columns.map((_, i) => wrap(row[i] ?? '', chars, 3));
+    const h = 28 + Math.max(1, ...cells.map((l) => l.length)) * 24;
+    if (ri % 2 === 1) out.push(`<rect x="0" y="${y}" width="${W}" height="${h}" fill="${p.text}" fill-opacity="0.03"/>`);
+    out.push(`<rect x="0" y="${y}" width="${W}" height="1" fill="${p.border}"/>`);
+    cells.forEach((lines, i) =>
+      lines.forEach((line, k) =>
+        out.push(text(24 + i * colW, y + 34 + k * 24, line, { size: 16, fill: i === 0 ? p.text : p.muted, family: s.body, weight: i === 0 ? 600 : 400 })),
+      ),
+    );
+    y += h;
+  });
+  const h = y + 4;
+  const fill = s.card === 'outline' || s.card === 'flat' ? p.background : p.surface;
+  const frame =
+    `<clipPath id="t"><rect x="0.75" y="0.75" width="${W - 1.5}" height="${h - 1.5}" rx="${s.radius}"/></clipPath>` +
+    `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${h - 1.5}" rx="${s.radius}" fill="${fill}"/>` +
+    `<g clip-path="url(#t)"><rect width="${W}" height="${headH}" fill="${p.primary}" fill-opacity="0.10"/>${out.join('')}</g>` +
+    `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${h - 1.5}" rx="${s.radius}" fill="none" stroke="${p.border}" stroke-width="1.5"${s.card === 'leftbar' ? ' stroke-dasharray="6 5"' : ''}/>`;
+  const alt = `Table. ${b.columns.join(', ')}. ` + b.rows.map((row) => row.join(', ')).join('. ');
+  return doc(W, h, alt.slice(0, 600), frame, c);
+}
+
+// ------------------------------------------------------------------ divider
+
+export function divider(b: DividerBlock, c: Ctx): Svg {
+  const { p } = c;
+  const style = b.style ?? 'gradient';
+  const body =
+    style === 'line'
+      ? `<rect x="0" y="13" width="${W}" height="2" rx="1" fill="${p.muted}" fill-opacity="0.45"/>`
+      : style === 'dots'
+        ? [p.primary, p.accent1, p.accent2].map((col, i) => `<circle cx="${W / 2 - 28 + i * 28}" cy="14" r="5" fill="${col}"/>`).join('')
+        : `<rect x="0" y="12" width="${W}" height="4" rx="2" fill="url(#tri)"/>`;
+  return doc(W, 28, 'Divider', body, c);
 }
 
 // ------------------------------------------------------------------ call to action

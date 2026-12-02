@@ -24,7 +24,7 @@
         "Typography",
         "Prototyping"
       ],
-      "id": "bmx5zrd79yr8"
+      "id": "bmx60ch8xy1o"
     },
     {
       "type": "buttons",
@@ -43,7 +43,7 @@
           "url": "mailto:elio@example.com"
         }
       ],
-      "id": "bmx5zrd79z5g"
+      "id": "bmx60ch8xz8e"
     },
     {
       "type": "cards",
@@ -72,7 +72,7 @@
           "url": "https://github.com/"
         }
       ],
-      "id": "bmx5zrd7910hr"
+      "id": "bmx60ch8x10ec"
     },
     {
       "type": "cta",
@@ -80,12 +80,12 @@
       "body": "Product design, design systems and prototyping.",
       "button": "Get in touch",
       "url": "mailto:elio@example.com",
-      "id": "bmx5zrd7911zj"
+      "id": "bmx60ch8x11et"
     },
     {
       "type": "footer",
       "markdown": "Elio Marchetti · Milan · [example.com](https://example.com)",
-      "id": "bmx5zrd7912yh"
+      "id": "bmx60ch8x12hk"
     }
   ]
 }

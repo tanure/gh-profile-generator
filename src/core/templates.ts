@@ -4,6 +4,8 @@ import type { Block, BlockType, Palette, Profile, TemplateId } from './types';
 let seq = 0;
 export const uid = () => `b${Date.now().toString(36)}${(seq++).toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
 
+const tools = (...names: string[]) => names.map((name) => ({ name }));
+
 const preset = (name: string): Palette => ({ ...PRESETS.find((x) => x.name === name)!.palette });
 
 /** Block content without ids; ids are assigned when a sample is instantiated. */
@@ -83,9 +85,9 @@ export const TEMPLATES: Template[] = [
         type: 'toolbox',
         title: 'Toolbox',
         rows: [
-          { label: 'Languages', items: ['C#', 'TypeScript', 'Python', 'Go'] },
-          { label: 'Cloud & platform', items: ['Azure', 'Kubernetes', 'Docker', 'Terraform'] },
-          { label: 'Data', items: ['PostgreSQL', 'Redis', 'Kafka'] },
+          { label: 'Languages', items: tools('C#', 'TypeScript', 'Python', 'Go') },
+          { label: 'Cloud & platform', items: tools('Azure', 'Kubernetes', 'Docker', 'Terraform') },
+          { label: 'Data', items: tools('PostgreSQL', 'Redis', 'Kafka') },
         ],
       },
       {
@@ -118,10 +120,10 @@ export const TEMPLATES: Template[] = [
       {
         type: 'buttons',
         items: [
-          { label: 'blog', url: 'https://example.com/blog', primary: true },
-          { label: 'mastodon', url: 'https://example.com' },
-          { label: 'linkedin', url: 'https://www.linkedin.com/' },
-          { label: 'email', url: 'mailto:sam@example.com' },
+          { label: 'blog', url: 'https://example.com/blog', primary: true, icon: 'ms:rss_feed' },
+          { label: 'mastodon', url: 'https://example.com', icon: 'si:mastodon' },
+          { label: 'linkedin', url: 'https://www.linkedin.com/', icon: 'si:linkedin' },
+          { label: 'email', url: 'mailto:sam@example.com', icon: 'ms:mail' },
         ],
       },
       {
@@ -151,6 +153,8 @@ export const TEMPLATES: Template[] = [
       {
         type: 'list',
         title: 'Now',
+        layout: 'rows',
+        marker: 'arrow',
         items: [
           { title: 'Learning', body: 'Formal methods with TLA+ for the parts that must not fail.' },
           { title: 'Building', body: 'A simulator for testing ledger invariants under partitions.' },
@@ -159,10 +163,11 @@ export const TEMPLATES: Template[] = [
       {
         type: 'toolbox',
         title: 'Stack',
+        icons: 'auto',
         rows: [
-          { label: 'languages', items: ['Rust', 'Go', 'TypeScript', 'Python'] },
-          { label: 'data', items: ['PostgreSQL', 'Kafka', 'Redis', 'SQLite'] },
-          { label: 'infra', items: ['Kubernetes', 'Terraform', 'AWS', 'GitHub Actions'] },
+          { label: 'languages', items: tools('Rust', 'Go', 'TypeScript', 'Python') },
+          { label: 'data', items: tools('PostgreSQL', 'Kafka', 'Redis', 'SQLite') },
+          { label: 'infra', items: tools('Kubernetes', 'Terraform', 'AWS', 'GitHub Actions') },
         ],
       },
       {
@@ -195,16 +200,16 @@ export const TEMPLATES: Template[] = [
       {
         type: 'buttons',
         items: [
-          { label: 'Subscribe', url: 'https://www.youtube.com/', primary: true },
-          { label: 'Newsletter', url: 'https://example.com/newsletter' },
-          { label: 'Podcast', url: 'https://example.com/podcast' },
-          { label: 'Bluesky', url: 'https://bsky.app/' },
+          { label: 'Subscribe', url: 'https://www.youtube.com/', primary: true, icon: 'si:youtube' },
+          { label: 'Newsletter', url: 'https://example.com/newsletter', icon: 'ms:mail' },
+          { label: 'Podcast', url: 'https://example.com/podcast', icon: 'ms:podcasts' },
+          { label: 'Bluesky', url: 'https://bsky.app/', icon: 'si:bluesky' },
         ],
       },
       {
         type: 'text',
         markdown:
-          "Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a repo you can clone and break.",
+          "Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a $\\color{#FB7185}{\\textsf{repo you can clone and break}}$.",
       },
       {
         type: 'stats',
@@ -300,6 +305,7 @@ export const TEMPLATES: Template[] = [
       {
         type: 'list',
         title: 'How to contribute',
+        layout: 'timeline',
         items: [
           { title: 'Start with a good first issue', body: 'Each repo keeps a short, curated list with context and pointers.' },
           { title: 'Open a discussion first', body: 'For new features, agree on the API before writing the code.' },
@@ -311,8 +317,8 @@ export const TEMPLATES: Template[] = [
         type: 'toolbox',
         title: 'Built with',
         rows: [
-          { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Rust'] },
-          { label: 'Tooling', items: ['Node.js', 'Deno', 'GitHub Actions'] },
+          { label: 'Languages', items: tools('TypeScript', 'JavaScript', 'Rust') },
+          { label: 'Tooling', items: tools('Node.js', 'Deno', 'GitHub Actions') },
         ],
       },
       {
@@ -402,7 +408,13 @@ export function newBlock(type: BlockType): Block {
     case 'list':
       return { id, type, title: 'Current focus', items: [{ title: 'First thing', body: 'A sentence about it.' }, { title: 'Second thing', body: 'A sentence about it.' }] };
     case 'toolbox':
-      return { id, type, title: 'Toolbox', rows: [{ label: 'Languages', items: ['TypeScript', 'Python'] }, { label: 'Platform', items: ['Docker', 'Kubernetes'] }] };
+      return { id, type, title: 'Toolbox', rows: [{ label: 'Languages', items: tools('TypeScript', 'Python') }, { label: 'Platform', items: tools('Docker', 'Kubernetes') }] };
+    case 'table':
+      return { id, type, title: 'Experience', columns: ['Role', 'Company', 'Years'], rows: [['Senior Engineer', 'Acme', '2022 to now'], ['Engineer', 'Globex', '2018 to 2022']], style: 'image' };
+    case 'heading':
+      return { id, type, text: 'New section' };
+    case 'divider':
+      return { id, type, style: 'gradient' };
     case 'image':
       return { id, type, url: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png', alt: 'Describe the image', width: 25 };
     case 'cta':

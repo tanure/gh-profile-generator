@@ -55,6 +55,12 @@ export function Preview({ profile, result, notify }: { profile: Profile; result:
               <span className="gh-file">README.md</span>
             </div>
             <article className="gh-body">
+              {result.rows.length === 0 && (
+                <div className="empty-state">
+                  <strong>Nothing here yet</strong>
+                  <span>Open the Blocks tab and add your first block, or load a template's sample content.</span>
+                </div>
+              )}
               {result.rows.map((row, i) => {
                 if (row.kind === 'spacer') return <br key={i} />;
                 if (row.kind === 'markdown') {

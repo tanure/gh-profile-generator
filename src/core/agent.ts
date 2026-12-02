@@ -1,5 +1,5 @@
 import { isHex } from './color';
-import { isEmbeddedImage } from './blocks';
+import { isEmbeddedImage, isIconSpec } from './resources';
 import { getTemplate, uid } from './templates';
 import { BLOCK_TYPES, ICONS, ROLES, TEMPLATE_IDS, type Block, type IconId, type Palette, type Profile, type TemplateId } from './types';
 import { SITE_URL } from './render';
@@ -16,6 +16,8 @@ const hex = (v: unknown): string | undefined => (isHex(v) ? v.toUpperCase() : un
 /** Embedded pictures (up to about 1.5 MB) or https links; anything else is dropped. */
 const image = (v: unknown): string | undefined =>
   typeof v === 'string' && ((isEmbeddedImage(v) && v.length <= 2_000_000) || (/^https:\/\/\S+$/.test(v) && v.length <= 600)) ? v : undefined;
+const iconOf = (v: unknown): string | undefined => (v === 'none' || ICONS.includes(v as IconId) || isIconSpec(v) ? (v as string) : undefined);
+const pickOf = <T extends string>(v: unknown, options: readonly T[]): T | undefined => (options.includes(v as T) ? (v as T) : undefined);
 const colors = (v: unknown): Partial<Palette> | undefined => {
   const o = obj(v);
   const out: Partial<Palette> = {};
@@ -47,7 +49,7 @@ export function normalizeProfile(input: unknown): Profile {
         blocks.push({ id, type: 'banner', eyebrow: str(b.eyebrow, 40), name: str(b.name, 40) ?? 'Your Name', headline: str(b.headline, 110), highlight: str(b.highlight, 40), subtitle: str(b.subtitle, 110), tags: strs(b.tags, 6, 28), url: str(b.url, 300), image: image(b.image), imagePlacement: b.imagePlacement === 'background' ? 'background' : 'side' });
         break;
       case 'buttons':
-        blocks.push({ id, type: 'buttons', items: arr(b.items).slice(0, 8).map(obj).map((it) => ({ label: str(it.label, 28) ?? 'Link', url: str(it.url, 300) ?? '', primary: it.primary === true })) });
+        blocks.push({ id, type: 'buttons', items: arr(b.items).slice(0, 8).map(obj).map((it) => ({ label: str(it.label, 28) ?? 'Link', url: str(it.url, 300) ?? '', primary: it.primary === true, icon: iconOf(it.icon) })) });
         break;
       case 'text':
         blocks.push({ id, type: 'text', title, markdown: str(b.markdown, 4000) ?? '' });
@@ -62,16 +64,34 @@ export function normalizeProfile(input: unknown): Profile {
         blocks.push({
           id, type: 'cards', title, columns: b.columns === 2 ? 2 : 3,
           items: arr(b.items).slice(0, 9).map(obj).map((it) => ({
-            icon: ICONS.includes(it.icon as IconId) ? (it.icon as IconId) : undefined,
+            icon: iconOf(it.icon),
             eyebrow: str(it.eyebrow, 24), title: str(it.title, 60) ?? 'Untitled', body: str(it.body, 240), tags: strs(it.tags, 4, 16), cta: str(it.cta, 24), url: str(it.url, 300), image: image(it.image), color: hex(it.color),
           })),
         });
         break;
       case 'list':
-        blocks.push({ id, type: 'list', title, items: arr(b.items).slice(0, 8).map(obj).map((it) => ({ title: str(it.title, 44) ?? 'Untitled', body: str(it.body, 160), color: hex(it.color) })) });
+        blocks.push({ id, type: 'list', title, layout: pickOf(b.layout, ['tiles', 'rows', 'timeline'] as const), marker: pickOf(b.marker, ['number', 'check', 'dot', 'arrow'] as const), items: arr(b.items).slice(0, 8).map(obj).map((it) => ({ title: str(it.title, 44) ?? 'Untitled', body: str(it.body, 160), color: hex(it.color) })) });
         break;
       case 'toolbox':
-        blocks.push({ id, type: 'toolbox', title, rows: arr(b.rows).slice(0, 6).map(obj).map((row) => ({ label: str(row.label, 22) ?? '', items: strs(row.items, 12, 24) })) });
+        blocks.push({
+          id, type: 'toolbox', title, icons: b.icons === 'auto' ? 'auto' : 'none',
+          rows: arr(b.rows).slice(0, 6).map(obj).map((row) => ({
+            label: str(row.label, 22) ?? '',
+            // Items may be plain names or { name, icon, color }.
+            items: arr(row.items).slice(0, 14).map((it) => (typeof it === 'string' ? { name: it } : obj(it))).map((it) => ({ name: str(it.name, 24) ?? '', icon: iconOf(it.icon), color: hex(it.color) })).filter((it) => it.name),
+          })),
+        });
+        break;
+      case 'table': {
+        const columns = strs(b.columns, 6, 40);
+        blocks.push({ id, type: 'table', title, columns, style: b.style === 'markdown' ? 'markdown' : 'image', rows: arr(b.rows).slice(0, 30).map((row) => columns.map((_, i) => (typeof arr(row)[i] === 'string' ? (arr(row)[i] as string).slice(0, 200) : ''))) });
+        break;
+      }
+      case 'heading':
+        blocks.push({ id, type: 'heading', text: str(b.text, 60) ?? '' });
+        break;
+      case 'divider':
+        blocks.push({ id, type: 'divider', style: pickOf(b.style, ['line', 'gradient', 'dots', 'space'] as const) ?? 'gradient' });
         break;
       case 'image':
         blocks.push({ id, type: 'image', url: str(b.url, 600) ?? '', alt: str(b.alt, 160), width: ([25, 50, 75, 100] as const).find((w) => w === b.width) ?? 100, link: str(b.link, 300) });
@@ -84,7 +104,6 @@ export function normalizeProfile(input: unknown): Profile {
     const own = colors(b.colors);
     if (own && added?.id === id) added.colors = own;
   }
-  if (!blocks.length) throw new Error('The profile has no blocks this version understands.');
   return { version: 1, template, palette, blocks };
 }
 
@@ -134,18 +153,23 @@ export function restoreImages(input: unknown, images: Record<string, string>): u
 
 const SCHEMA_NOTES = `Block types and their fields (all strings unless noted; "?" means optional):
 - banner: eyebrow?, name (max 28 chars), headline? (max 90), highlight? (a word or phrase that appears inside headline), subtitle? (max 90), tags? (string[], max 5 short items), url?, image? (see Images), imagePlacement? ("side" | "background")
-- buttons: items [{ label (max 22), url, primary? (boolean, use true on at most one) }] (max 6)
+- buttons: items [{ label (max 22), url, primary? (boolean, use true on at most one), icon? (see Icons) }] (max 6)
 - text: title?, markdown (short paragraphs; bold, italic and links allowed)
 - stats: title?, items [{ value (max 7 chars, e.g. "20+", "1.2k"), label (max 26) }] (3 or 4 items)
 - cards: title?, columns (2 or 3), items [{ icon? (${ICONS.join(' | ')}), eyebrow? (max 20), title (max 40), body? (max 150), tags? (string[], max 3, each max 14), cta? (max 18), url?, image? (cover picture, see Images), color? (#RRGGBB) }]
-- list: title?, items [{ title (max 36), body? (max 110) }] (an even number reads best)
-- toolbox: title?, rows [{ label (max 20), items (string[], technology names) }]
+- list: title?, layout? ("tiles" two columns | "rows" one compact panel | "timeline" steps on a vertical line), marker? ("number" | "check" | "dot" | "arrow"), items [{ title (max 36), body? (max 110), color? }]
+- toolbox: title?, icons? ("auto" looks up a brand icon for each name | "none"), rows [{ label (max 20), items [ "Name" or { name, icon? (see Icons, or "none"), color? } ] }]
+- table: title?, columns (string[], max 6), rows (string[][], one string per column), style? ("image" drawn in my palette | "markdown" native GitHub table)
+- heading: text (a standalone section heading)
+- divider: style? ("line" | "gradient" | "dots" | "space")
 - image: url (https link to a picture or GIF, shown as a normal README image), alt, width? (25 | 50 | 75 | 100), link?\n- cta: eyebrow?, heading (max 60), body? (max 110), button? (max 28), note? (max 50), url?
 - footer: markdown (one line)
 
 Colours: any block may carry "colors", an object that overrides palette roles for that block only (same keys as "palette"). Items of stats, cards and list accept "color". Leave these out unless I ask for a specific look.
 
-Images: a value like "embedded:1" is a picture I already uploaded; keep it exactly as it is. To suggest a new picture, use a direct https link to a PNG, JPEG or WebP file that really exists (for a GitHub avatar use https://avatars.githubusercontent.com/<username>; files on raw.githubusercontent.com also work). Never invent image links.`;
+Icons: "si:<slug>" is a brand icon from Simple Icons (si:docker, si:linkedin, si:youtube, si:microsoftazure), "ms:<name>" is a Google Material Symbols icon (ms:database, ms:rocket_launch, ms:mail), or a direct https link to an image. Card icons may also be one of the built-in names listed under cards.
+
+Images: a value like "embedded:1" is a picture I already uploaded; keep it exactly as it is. For any other picture, use a direct https link to a PNG, JPEG or WebP file that really exists (for a GitHub avatar use https://avatars.githubusercontent.com/<username>; files on raw.githubusercontent.com also work). Never invent image links.`;
 
 /**
  * A prompt the user can paste into any AI agent. The agent fills in the

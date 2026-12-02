@@ -46,8 +46,7 @@ I work on payment infrastructure: ledgers, queues and the unglamorous plumbing t
 </p>
 
 <p align="center">
-  <img src="./assets/06-list-1.svg" width="49%" alt="Learning: Formal methods with TLA+ for the parts that must not fail." />
-  <img src="./assets/06-list-2.svg" width="49%" alt="Building: A simulator for testing ledger invariants under partitions." />
+  <img src="./assets/06-list.svg" width="100%" alt="Learning: Formal methods with TLA+ for the parts that must not fail.. Building: A simulator for testing ledger invariants under partitions." />
 </p>
 
 <br />

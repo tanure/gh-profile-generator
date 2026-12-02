@@ -5,6 +5,7 @@ import { BlocksPanel } from './BlocksPanel';
 import { PalettePanel } from './PalettePanel';
 import { Preview } from './Preview';
 import { TemplatesPanel } from './TemplatesPanel';
+import { ResourceContext, useResources } from './resources';
 
 const STORAGE_KEY = 'ghpg:profile:v1';
 export const REPO_URL = 'https://github.com/tanure/gh-profile-generator';
@@ -54,13 +55,16 @@ export function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const result = useMemo(() => renderProfile(profile), [profile]);
+  // Pictures and icons are downloaded once and inlined when rendering.
+  const resources = useResources(profile);
+  const result = useMemo(() => renderProfile(profile, resources.ready), [profile, resources.ready]);
   const notify = useCallback((msg: string) => setToast(msg), []);
 
   // The editor borrows the profile's primary colour, as long as it reads on dark chrome.
   const accent = contrast(profile.palette.primary, '#101114') >= 3 ? profile.palette.primary : '#D3FF33';
 
   return (
+    <ResourceContext.Provider value={resources.state}>
     <div className="app" style={{ ['--accent' as string]: accent, ['--on-accent' as string]: on(accent) }}>
       <header className="topbar">
         <div className="brand">
@@ -100,7 +104,7 @@ export function App() {
             ))}
           </nav>
           <div className="panel">
-            {tab === 'templates' && <TemplatesPanel profile={profile} setProfile={setProfile} notify={notify} />}
+            {tab === 'templates' && <TemplatesPanel profile={profile} setProfile={setProfile} notify={notify} onStartEmpty={() => setTab('blocks')} />}
             {tab === 'palette' && <PalettePanel profile={profile} setProfile={setProfile} locks={locks} setLocks={setLocks} notify={notify} />}
             {tab === 'blocks' && <BlocksPanel profile={profile} setProfile={setProfile} notify={notify} />}
             {tab === 'ai' && <AiPanel profile={profile} setProfile={setProfile} notify={notify} />}
@@ -116,6 +120,7 @@ export function App() {
         </div>
       )}
     </div>
+    </ResourceContext.Provider>
   );
 }
 
