@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "template": "minimal",
+  "palette": {
+    "background": "#FBFAF7",
+    "surface": "#F3F1EA",
+    "border": "#DDD9CC",
+    "text": "#1A1814",
+    "muted": "#6B665B",
+    "primary": "#C2410C",
+    "accent1": "#0F766E",
+    "accent2": "#6D28D9"
+  },
+  "blocks": [
+    {
+      "type": "banner",
+      "eyebrow": "Design engineer",
+      "name": "Elio Marchetti",
+      "headline": "I design and build quiet, careful interfaces.",
+      "highlight": "careful",
+      "subtitle": "Currently at Studio Fathom, Milan",
+      "tags": [
+        "Interfaces",
+        "Typography",
+        "Prototyping"
+      ],
+      "id": "bmx5zao4ayoq"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Portfolio",
+          "url": "https://example.com",
+          "primary": true
+        },
+        {
+          "label": "Read.cv",
+          "url": "https://example.com/cv"
+        },
+        {
+          "label": "Email",
+          "url": "mailto:elio@example.com"
+        }
+      ],
+      "id": "bmx5zao4azza"
+    },
+    {
+      "type": "cards",
+      "title": "Selected work",
+      "columns": 3,
+      "items": [
+        {
+          "eyebrow": "2026",
+          "title": "Atlas reader",
+          "body": "A reading app with typography that adapts to distance and light.",
+          "cta": "Case study",
+          "url": "https://example.com/atlas"
+        },
+        {
+          "eyebrow": "2025",
+          "title": "Fathom design system",
+          "body": "Tokens, components and guidelines used across eleven products.",
+          "cta": "Case study",
+          "url": "https://example.com/system"
+        },
+        {
+          "eyebrow": "2024",
+          "title": "Type scale tool",
+          "body": "An open source tool for building harmonious type scales.",
+          "cta": "Repository",
+          "url": "https://github.com/"
+        }
+      ],
+      "id": "bmx5zao4a10r6"
+    },
+    {
+      "type": "cta",
+      "heading": "Open to select collaborations.",
+      "body": "Product design, design systems and prototyping.",
+      "button": "Get in touch",
+      "url": "mailto:elio@example.com",
+      "id": "bmx5zao4a11ti"
+    },
+    {
+      "type": "footer",
+      "markdown": "Elio Marchetti · Milan · [example.com](https://example.com)",
+      "id": "bmx5zao4a12w5"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 160" width="290" height="160" role="img" aria-label="210 Videos">
+<title>210 Videos</title>
+<defs>
+<linearGradient id="tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FB7185"/><stop offset="0.55" stop-color="#FBBF24"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+<linearGradient id="diag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="0.55" stop-color="#FBBF24"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FB7185"/><stop offset="0.5" stop-color="#FBBF24" stop-opacity="0.6"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient>
+</defs>
+<defs><linearGradient id="cg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FBBF24" stop-opacity="0.26"/><stop offset="0.7" stop-color="#FBBF24" stop-opacity="0"/></linearGradient></defs><rect x="0.75" y="0.75" width="288.5" height="158.5" rx="24" fill="#1D111A" stroke="none" stroke-width="1.5" /><rect x="1" y="1" width="288" height="158" rx="24" fill="url(#cg)" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="2"/><text x="145" y="93.12" fill="#FBBF24" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2" text-anchor="middle">210</text><text x="145" y="128" fill="#C3A4B0" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="0.2" text-anchor="middle">Videos</text>
+</svg>

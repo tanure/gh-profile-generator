@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 40" width="110" height="40" role="img" aria-label="Sponsor">
+<title>Sponsor</title>
+<defs>
+<linearGradient id="tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+<linearGradient id="diag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="0.5" stop-color="#0891B2" stop-opacity="0.6"/><stop offset="1" stop-color="#DB2777" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="0.75" y="0.75" width="108.5" height="38.5" rx="9.25" fill="#2563EB" stroke="#2563EB" stroke-width="1.5"/><text x="55" y="25.5" fill="#FFFFFF" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.4" text-anchor="middle">Sponsor</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 152" width="592" height="152" role="img" aria-label="Small pull requests: One change per PR, with a test and a changelog line.">
+<title>Small pull requests: One change per PR, with a test and a changelog line.</title>
+<defs>
+<linearGradient id="tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+<linearGradient id="diag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="0.5" stop-color="#0891B2" stop-opacity="0.6"/><stop offset="1" stop-color="#DB2777" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="0.75" y="0.75" width="590.5" height="150.5" rx="10" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.5" stroke-opacity="0.55"/><text x="28" y="66" fill="#DB2777" font-family="'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="800">03</text><text x="96" y="58" fill="#0F172A" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.2">Small pull requests</text><text x="96" y="88" fill="#55627A" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400">One change per PR, with a test and a changelog line.</text>
+</svg>

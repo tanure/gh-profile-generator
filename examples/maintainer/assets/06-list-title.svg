@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64" role="img" aria-label="How to contribute">
+<title>How to contribute</title>
+<defs>
+<linearGradient id="tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+<linearGradient id="diag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="0.5" stop-color="#0891B2" stop-opacity="0.6"/><stop offset="1" stop-color="#DB2777" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="64" rx="10" fill="#FFFFFF"/>
+<text x="24" y="38" fill="#0F172A" font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.4">How to contribute</text>
+<rect x="24" y="54" width="1152" height="1.5" fill="#D8DFEC"/>
+<rect x="24" y="52" width="72" height="4" rx="2" fill="#2563EB"/>
+</svg>

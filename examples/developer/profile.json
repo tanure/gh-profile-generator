@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "template": "developer",
+  "palette": {
+    "background": "#060A07",
+    "surface": "#0B120D",
+    "border": "#1A2B1F",
+    "text": "#E6F5EA",
+    "muted": "#8FA897",
+    "primary": "#4ADE80",
+    "accent1": "#22D3EE",
+    "accent2": "#FACC15"
+  },
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Sam Okafor",
+      "headline": "Backend engineer building fast, boring, reliable systems.",
+      "highlight": "reliable",
+      "subtitle": "Staff Engineer at Lumen Pay · Lagos → Berlin",
+      "tags": [
+        "distributed-systems",
+        "rust",
+        "postgres",
+        "oss"
+      ],
+      "id": "bmx5zao3x9qe"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "label": "blog",
+          "url": "https://example.com/blog",
+          "primary": true
+        },
+        {
+          "label": "mastodon",
+          "url": "https://example.com"
+        },
+        {
+          "label": "linkedin",
+          "url": "https://www.linkedin.com/"
+        },
+        {
+          "label": "email",
+          "url": "mailto:sam@example.com"
+        }
+      ],
+      "id": "bmx5zao3xaqa"
+    },
+    {
+      "type": "text",
+      "markdown": "I work on payment infrastructure: ledgers, queues and the unglamorous plumbing that has to be right. I write about what breaks in production and how we fixed it.",
+      "id": "bmx5zao3xbs2"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "9",
+          "label": "years shipping"
+        },
+        {
+          "value": "2.1k",
+          "label": "stars earned"
+        },
+        {
+          "value": "38",
+          "label": "blog posts"
+        }
+      ],
+      "id": "bmx5zao3xcpk"
+    },
+    {
+      "type": "cards",
+      "title": "Projects",
+      "columns": 2,
+      "items": [
+        {
+          "icon": "terminal",
+          "eyebrow": "Rust",
+          "title": "ledgerd",
+          "body": "Double-entry ledger service with deterministic replay and a tiny footprint.",
+          "tags": [
+            "rust",
+            "postgres"
+          ],
+          "cta": "view repo",
+          "url": "https://github.com/"
+        },
+        {
+          "icon": "code",
+          "eyebrow": "Go",
+          "title": "queuecheck",
+          "body": "CLI that finds stuck consumers and poison messages before your pager does.",
+          "tags": [
+            "go",
+            "kafka"
+          ],
+          "cta": "view repo",
+          "url": "https://github.com/"
+        },
+        {
+          "icon": "rocket",
+          "eyebrow": "TypeScript",
+          "title": "pg-migrate-lite",
+          "body": "Zero-dependency Postgres migrations with advisory locks and dry runs.",
+          "tags": [
+            "typescript",
+            "postgres"
+          ],
+          "cta": "view repo",
+          "url": "https://github.com/"
+        },
+        {
+          "icon": "book",
+          "eyebrow": "Writing",
+          "title": "Notes on idempotency",
+          "body": "A series on making retries safe across services, queues and humans.",
+          "tags": [
+            "blog",
+            "series"
+          ],
+          "cta": "read",
+          "url": "https://example.com/blog"
+        }
+      ],
+      "id": "bmx5zao3xdx0"
+    },
+    {
+      "type": "list",
+      "title": "Now",
+      "items": [
+        {
+          "title": "Learning",
+          "body": "Formal methods with TLA+ for the parts that must not fail."
+        },
+        {
+          "title": "Building",
+          "body": "A simulator for testing ledger invariants under partitions."
+        }
+      ],
+      "id": "bmx5zao3xeeg"
+    },
+    {
+      "type": "toolbox",
+      "title": "Stack",
+      "rows": [
+        {
+          "label": "languages",
+          "items": [
+            "Rust",
+            "Go",
+            "TypeScript",
+            "Python"
+          ]
+        },
+        {
+          "label": "data",
+          "items": [
+            "PostgreSQL",
+            "Kafka",
+            "Redis",
+            "SQLite"
+          ]
+        },
+        {
+          "label": "infra",
+          "items": [
+            "Kubernetes",
+            "Terraform",
+            "AWS",
+            "GitHub Actions"
+          ]
+        }
+      ],
+      "id": "bmx5zao3xfow"
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Get in touch",
+      "heading": "Have a hard backend problem?",
+      "body": "I enjoy talking about ledgers, queues and failure modes.",
+      "button": "say hello",
+      "url": "mailto:sam@example.com",
+      "id": "bmx5zao3xg8p"
+    }
+  ]
+}

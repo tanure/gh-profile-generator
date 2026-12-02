@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "template": "maintainer",
+  "palette": {
+    "background": "#FFFFFF",
+    "surface": "#F5F7FB",
+    "border": "#D8DFEC",
+    "text": "#0F172A",
+    "muted": "#55627A",
+    "primary": "#2563EB",
+    "accent1": "#0891B2",
+    "accent2": "#DB2777"
+  },
+  "blocks": [
+    {
+      "type": "banner",
+      "eyebrow": "Open source maintainer",
+      "name": "Noor Haddad",
+      "headline": "Building developer tools in the open.",
+      "highlight": "in the open",
+      "subtitle": "Maintainer of formkit-lite and tinyroute. Funded by sponsors.",
+      "tags": [
+        "formkit-lite",
+        "tinyroute",
+        "docs-starter",
+        "eslint-plugin-clear"
+      ],
+      "id": "bmx5zao45pok"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Sponsor",
+          "url": "https://github.com/sponsors",
+          "primary": true
+        },
+        {
+          "label": "Docs",
+          "url": "https://example.com/docs"
+        },
+        {
+          "label": "Discord",
+          "url": "https://discord.com/"
+        },
+        {
+          "label": "Roadmap",
+          "url": "https://example.com/roadmap"
+        }
+      ],
+      "id": "bmx5zao45q3y"
+    },
+    {
+      "type": "text",
+      "markdown": "I maintain a handful of small, well-documented libraries. I care about stable APIs, readable changelogs and making first contributions painless.",
+      "id": "bmx5zao45r13"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "14k",
+          "label": "GitHub stars"
+        },
+        {
+          "value": "3.2M",
+          "label": "Monthly downloads"
+        },
+        {
+          "value": "280",
+          "label": "Contributors"
+        },
+        {
+          "value": "97%",
+          "label": "Issues answered"
+        }
+      ],
+      "id": "bmx5zao45s5p"
+    },
+    {
+      "type": "cards",
+      "title": "Projects I maintain",
+      "columns": 2,
+      "items": [
+        {
+          "icon": "star",
+          "eyebrow": "v4.2",
+          "title": "formkit-lite",
+          "body": "Headless form state for any framework. 2 kB, fully typed, no dependencies.",
+          "tags": [
+            "TypeScript",
+            "Forms"
+          ],
+          "cta": "Repository",
+          "url": "https://github.com/"
+        },
+        {
+          "icon": "code",
+          "eyebrow": "v2.0",
+          "title": "tinyroute",
+          "body": "A router that fits in one file and still handles nested layouts and data loading.",
+          "tags": [
+            "Router",
+            "ESM"
+          ],
+          "cta": "Repository",
+          "url": "https://github.com/"
+        },
+        {
+          "icon": "book",
+          "eyebrow": "Template",
+          "title": "docs-starter",
+          "body": "A documentation template with search, versioning and dark mode out of the box.",
+          "tags": [
+            "Docs",
+            "Template"
+          ],
+          "cta": "Repository",
+          "url": "https://github.com/"
+        },
+        {
+          "icon": "pen",
+          "eyebrow": "Plugin",
+          "title": "eslint-plugin-clear",
+          "body": "Lint rules that favour readable code over clever code.",
+          "tags": [
+            "ESLint",
+            "DX"
+          ],
+          "cta": "Repository",
+          "url": "https://github.com/"
+        }
+      ],
+      "id": "bmx5zao45tfq"
+    },
+    {
+      "type": "list",
+      "title": "How to contribute",
+      "items": [
+        {
+          "title": "Start with a good first issue",
+          "body": "Each repo keeps a short, curated list with context and pointers."
+        },
+        {
+          "title": "Open a discussion first",
+          "body": "For new features, agree on the API before writing the code."
+        },
+        {
+          "title": "Small pull requests",
+          "body": "One change per PR, with a test and a changelog line."
+        },
+        {
+          "title": "Be kind",
+          "body": "Reviews are about the code. Everyone here is a volunteer."
+        }
+      ],
+      "id": "bmx5zao45ubx"
+    },
+    {
+      "type": "toolbox",
+      "title": "Built with",
+      "rows": [
+        {
+          "label": "Languages",
+          "items": [
+            "TypeScript",
+            "JavaScript",
+            "Rust"
+          ]
+        },
+        {
+          "label": "Tooling",
+          "items": [
+            "Node.js",
+            "Deno",
+            "GitHub Actions"
+          ]
+        }
+      ],
+      "id": "bmx5zao45vdf"
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Sustain the work",
+      "heading": "Sponsorship keeps these projects maintained.",
+      "body": "Every tier gets a mention in the release notes.",
+      "button": "Become a sponsor",
+      "note": "Monthly or one-time",
+      "url": "https://github.com/sponsors",
+      "id": "bmx5zao45wzf"
+    },
+    {
+      "type": "footer",
+      "markdown": "MIT licensed · [Code of conduct](https://example.com/coc) · [Security policy](https://example.com/security)",
+      "id": "bmx5zao45xqk"
+    }
+  ]
+}

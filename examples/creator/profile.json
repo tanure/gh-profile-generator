@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "template": "creator",
+  "palette": {
+    "background": "#140B12",
+    "surface": "#1D111A",
+    "border": "#35202F",
+    "text": "#FFF1F3",
+    "muted": "#C3A4B0",
+    "primary": "#FB7185",
+    "accent1": "#FBBF24",
+    "accent2": "#A78BFA"
+  },
+  "blocks": [
+    {
+      "type": "banner",
+      "eyebrow": "New video every Thursday",
+      "name": "Lena Park",
+      "headline": "I make frontend engineering easier to learn.",
+      "highlight": "easier",
+      "subtitle": "Developer Advocate · Educator · Host of the Render Loop podcast",
+      "tags": [
+        "React",
+        "CSS",
+        "Web performance",
+        "Accessibility"
+      ],
+      "url": "https://www.youtube.com/",
+      "id": "bmx5zao41hb8"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Subscribe",
+          "url": "https://www.youtube.com/",
+          "primary": true
+        },
+        {
+          "label": "Newsletter",
+          "url": "https://example.com/newsletter"
+        },
+        {
+          "label": "Podcast",
+          "url": "https://example.com/podcast"
+        },
+        {
+          "label": "Bluesky",
+          "url": "https://bsky.app/"
+        }
+      ],
+      "id": "bmx5zao41iz8"
+    },
+    {
+      "type": "text",
+      "markdown": "Hi, I'm Lena. I turn confusing frontend topics into short videos, deep-dive articles and workshops. Everything I publish comes with a repo you can clone and break.",
+      "id": "bmx5zao41jf8"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "120k",
+          "label": "Subscribers"
+        },
+        {
+          "value": "210",
+          "label": "Videos"
+        },
+        {
+          "value": "34",
+          "label": "Conference talks"
+        },
+        {
+          "value": "18k",
+          "label": "Newsletter readers"
+        }
+      ],
+      "id": "bmx5zao41ktk"
+    },
+    {
+      "type": "cards",
+      "title": "Latest",
+      "columns": 3,
+      "items": [
+        {
+          "icon": "video",
+          "eyebrow": "Video",
+          "title": "CSS layout in 2026",
+          "body": "Subgrid, container queries and anchor positioning, with real examples.",
+          "tags": [
+            "CSS",
+            "18 min"
+          ],
+          "cta": "Watch",
+          "url": "https://www.youtube.com/"
+        },
+        {
+          "icon": "pen",
+          "eyebrow": "Article",
+          "title": "Rendering, explained",
+          "body": "What actually happens between setState and pixels on the screen.",
+          "tags": [
+            "React",
+            "Deep dive"
+          ],
+          "cta": "Read",
+          "url": "https://example.com/blog"
+        },
+        {
+          "icon": "users",
+          "eyebrow": "Workshop",
+          "title": "Accessible by default",
+          "body": "A hands-on day for teams who want accessibility in their workflow.",
+          "tags": [
+            "A11y",
+            "Live"
+          ],
+          "cta": "Join",
+          "url": "https://example.com/workshops"
+        }
+      ],
+      "id": "bmx5zao41l2r"
+    },
+    {
+      "type": "list",
+      "title": "What I talk about",
+      "items": [
+        {
+          "title": "Modern CSS",
+          "body": "Layout, typography and the features that replace your utilities."
+        },
+        {
+          "title": "React internals",
+          "body": "Mental models that survive the next major version."
+        },
+        {
+          "title": "Web performance",
+          "body": "Measuring what users feel and fixing the slow parts."
+        },
+        {
+          "title": "Teaching",
+          "body": "How to explain hard things without dumbing them down."
+        }
+      ],
+      "id": "bmx5zao41mn5"
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Collaborate",
+      "heading": "Let's make something people learn from.",
+      "body": "Sponsorships, workshops and conference talks.",
+      "button": "Work with me",
+      "note": "Replies within two days",
+      "url": "https://example.com/contact",
+      "id": "bmx5zao41nui"
+    },
+    {
+      "type": "footer",
+      "markdown": "Made with care by Lena Park · [YouTube](https://www.youtube.com/) · [Newsletter](https://example.com/newsletter)",
+      "id": "bmx5zao41omu"
+    }
+  ]
+}

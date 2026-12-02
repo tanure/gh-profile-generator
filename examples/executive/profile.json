@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "template": "executive",
+  "palette": {
+    "background": "#0A0A0B",
+    "surface": "#0F0F10",
+    "border": "#1D1D20",
+    "text": "#F4F4F5",
+    "muted": "#A2A2A9",
+    "primary": "#D3FF33",
+    "accent1": "#0EA5E9",
+    "accent2": "#8B5CF6"
+  },
+  "blocks": [
+    {
+      "type": "banner",
+      "eyebrow": "Cloud & AI advisory",
+      "name": "Morgan Reyes",
+      "headline": "Engineering scalable platforms for teams that ship.",
+      "highlight": "scalable",
+      "subtitle": "Principal Cloud Architect · Founder at Northwind Labs",
+      "tags": [
+        "Speaker",
+        "Author",
+        "Mentor"
+      ],
+      "url": "https://example.com",
+      "id": "bmx5zao3n0tv"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Book a call",
+          "url": "https://example.com/call",
+          "primary": true
+        },
+        {
+          "label": "Website",
+          "url": "https://example.com"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/"
+        }
+      ],
+      "id": "bmx5zao3n1ri"
+    },
+    {
+      "type": "text",
+      "markdown": "I help companies modernize legacy systems, keep cloud costs under control and bring AI into the way their teams deliver software.\n\nBased in Lisbon, working with teams across Europe and the Americas.",
+      "id": "bmx5zao3n27x"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "15+",
+          "label": "Years experience"
+        },
+        {
+          "value": "40",
+          "label": "Platforms shipped"
+        },
+        {
+          "value": "6×",
+          "label": "Conference keynotes"
+        },
+        {
+          "value": "500+",
+          "label": "Engineers mentored"
+        }
+      ],
+      "id": "bmx5zao3n3yz"
+    },
+    {
+      "type": "cards",
+      "title": "What I do",
+      "columns": 3,
+      "items": [
+        {
+          "icon": "spark",
+          "eyebrow": "01",
+          "title": "AI Strategy",
+          "body": "From legacy refactoring with LLMs to GenAI in production workflows, done responsibly.",
+          "tags": [
+            "GenAI",
+            "Agents"
+          ],
+          "cta": "Explore",
+          "url": "https://example.com/ai"
+        },
+        {
+          "icon": "cloud",
+          "eyebrow": "02",
+          "title": "Cloud Native",
+          "body": "High-scale architecture, Kubernetes optimization and FinOps that keeps the bill honest.",
+          "tags": [
+            "Kubernetes",
+            "FinOps"
+          ],
+          "cta": "Explore",
+          "url": "https://example.com/cloud"
+        },
+        {
+          "icon": "chart",
+          "eyebrow": "03",
+          "title": "Executive Advisory",
+          "body": "Architecture reviews and mentorship for engineering leaders before the expensive mistakes.",
+          "tags": [
+            "Reviews",
+            "Mentoring"
+          ],
+          "cta": "Explore",
+          "url": "https://example.com/advisory"
+        }
+      ],
+      "id": "bmx5zao3n4ho"
+    },
+    {
+      "type": "list",
+      "title": "Current focus",
+      "items": [
+        {
+          "title": "Spec-driven development",
+          "body": "Making specifications the source of truth for AI-assisted delivery."
+        },
+        {
+          "title": "Platform engineering",
+          "body": "Golden paths that product teams choose to use."
+        },
+        {
+          "title": "Agentic workflows",
+          "body": "Agents as members of a delivery team, with guardrails."
+        },
+        {
+          "title": "Cost-aware architecture",
+          "body": "Designing with the invoice in mind from day one."
+        }
+      ],
+      "id": "bmx5zao3n5pz"
+    },
+    {
+      "type": "toolbox",
+      "title": "Toolbox",
+      "rows": [
+        {
+          "label": "Languages",
+          "items": [
+            "C#",
+            "TypeScript",
+            "Python",
+            "Go"
+          ]
+        },
+        {
+          "label": "Cloud & platform",
+          "items": [
+            "Azure",
+            "Kubernetes",
+            "Docker",
+            "Terraform"
+          ]
+        },
+        {
+          "label": "Data",
+          "items": [
+            "PostgreSQL",
+            "Redis",
+            "Kafka"
+          ]
+        }
+      ],
+      "id": "bmx5zao3n6yc"
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Let's work together",
+      "heading": "Ready to modernize your architecture?",
+      "body": "Let's talk about how to take your systems to the next level.",
+      "button": "Schedule a call",
+      "note": "30-minute session · No commitment",
+      "url": "https://example.com/call",
+      "id": "bmx5zao3n7if"
+    },
+    {
+      "type": "footer",
+      "markdown": "© 2026 Morgan Reyes · [example.com](https://example.com)",
+      "id": "bmx5zao3n88p"
+    }
+  ]
+}
