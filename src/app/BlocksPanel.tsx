@@ -23,7 +23,7 @@ const FIELDS: Record<BlockType, Field[]> = {
     { k: 'subtitle', label: 'Subtitle', kind: 'text' },
     { k: 'tags', label: 'Tags', kind: 'tags', hint: 'Comma separated, up to 5' },
     { k: 'url', label: 'Link when clicked', kind: 'url' },
-    { k: 'image', label: 'Image', kind: 'image', max: 1400, hint: 'A photo, logo or illustration. Without one, the template draws its own decoration.' },
+    { k: 'image', label: 'Image', kind: 'image', max: 1400, hint: 'A photo, logo or illustration. Without one, the template draws its own decoration. Your GitHub avatar: https://avatars.githubusercontent.com/<username>' },
     { k: 'imagePlacement', label: 'Image placement', kind: 'select', options: ['side', 'background'] },
   ],
   buttons: [

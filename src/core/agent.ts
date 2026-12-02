@@ -145,7 +145,7 @@ const SCHEMA_NOTES = `Block types and their fields (all strings unless noted; "?
 
 Colours: any block may carry "colors", an object that overrides palette roles for that block only (same keys as "palette"). Items of stats, cards and list accept "color". Leave these out unless I ask for a specific look.
 
-Images: a value like "embedded:1" is a picture I already uploaded; keep it exactly as it is. To suggest a new picture, use a direct https link to a PNG, JPEG or WebP file that really exists (for example https://github.com/<username>.png for an avatar). Never invent image links.`;
+Images: a value like "embedded:1" is a picture I already uploaded; keep it exactly as it is. To suggest a new picture, use a direct https link to a PNG, JPEG or WebP file that really exists (for a GitHub avatar use https://avatars.githubusercontent.com/<username>; files on raw.githubusercontent.com also work). Never invent image links.`;
 
 /**
  * A prompt the user can paste into any AI agent. The agent fills in the
